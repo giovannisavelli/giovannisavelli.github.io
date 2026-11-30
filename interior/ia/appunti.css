@@ -20,3 +20,17 @@ body.ai-page .ap-materiali a { display: inline-flex; align-items: center; gap: 6
 @media (max-width: 860px) { body.ai-page .ap-schede { grid-template-columns: 1fr; } }
 body.ai-page .ap-sotto { margin-top: 26px; }
 body.ai-page .ap-nota a { color: var(--green, #77e7b7); }
+/* Parti apribili negli appunti («Approfondisci») */
+body.ai-page .ap-apri { margin: 14px 0 0; border: 1px solid rgba(188,230,216,.16); border-radius: 14px; background: #0b1110; }
+body.ai-page .ap-apri summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 18px; color: #edf1ed; font: 600 15px/1.3 Geist, Arial, sans-serif; cursor: pointer; list-style: none; }
+body.ai-page .ap-apri summary::-webkit-details-marker { display: none; }
+body.ai-page .ap-apri summary::after { content: '+'; flex: none; color: var(--green, #77e7b7); font: 500 20px 'Geist Mono', monospace; }
+body.ai-page .ap-apri[open] summary::after { content: '−'; }
+body.ai-page .ap-apri summary:hover { color: var(--green, #77e7b7); }
+body.ai-page .ap-apri > div { padding: 2px 20px 18px; }
+body.ai-page .ap-apri p, body.ai-page .ap-apri li { max-width: 760px; color: #c1cfc4; font-size: 14.5px; line-height: 1.7; }
+body.ai-page .ap-apri p { margin: 0 0 12px; }
+body.ai-page .ap-apri ol, body.ai-page .ap-apri ul { margin: 0 0 12px; padding-left: 22px; }
+body.ai-page .ap-apri li { margin: 0 0 6px; }
+body.ai-page .ap-apri strong { color: #edf1ed; }
+body.ai-page .ap-apri .ap-nota { margin: 4px 0 0; color: #8b9c90; font-size: 13px; }

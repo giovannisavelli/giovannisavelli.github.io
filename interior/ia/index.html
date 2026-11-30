@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="course-ai.css?v=riordino-20261109">
   <link rel="stylesheet" href="guida-strumenti.css?v=20261104-ecosistemi01">
   <link rel="stylesheet" href="glossario.css?v=20261127c">
-  <link rel="stylesheet" href="appunti.css?v=20261127b">
+  <link rel="stylesheet" href="appunti.css?v=20261130">
   <script src="glossario.js?v=lettura-20261110b" defer></script>
   <script src="glossario-zoom.js?v=20261127" defer></script>
   <link rel="stylesheet" href="ghost-scena.css?v=riordino-20261109">
@@ -50,15 +50,14 @@
      "ore": "4 ore · in preparazione",
      "voci": [
       "Ripasso: che cosa ci siamo detti la volta scorsa",
-      "Aprire ChatGPT: dal browser, dall’app del telefono, dall’app del computer",
+      "Aprire ChatGPT: Chat, Work e Codex, e cosa ti segue da un dispositivo all’altro",
       "La postazione dell’Accademia: un account condiviso, che cosa non scriverci",
+      "Il contesto della chat: perché a un certo punto dimentica",
       "Chi scrive e chi disegna: LLM e modelli di immagini",
       "Esperimento: lo stesso prompt, narrativo e JSON",
-      "Il contesto della chat: perché a un certo punto dimentica",
       "Dietro le quinte: API, MCP e skill",
       "Higgsfield e gli altri modelli di immagini",
-      "Esercizio in aula",
-      "Per la prossima volta: ogni gruppo cerca un modello di immagini"
+      "Esercizio in aula"
      ]
     }
    }
@@ -167,29 +166,81 @@
             <details class="lesson-note" id="lezione-2" name="appunti-lezioni">
               <summary><span class="lesson-note-number">02</span><span class="lesson-note-main"><strong>Dentro ChatGPT: prompt e strumenti</strong><small>Seconda lezione · in preparazione</small></span><span class="lesson-note-toggle" aria-hidden="true"></span></summary>
               <div class="lesson-note-content">
-                <div class="lesson-opening"><span class="section-meta">SECONDA LEZIONE · 4 ORE</span><h3>Dentro ChatGPT.</h3><p>Nella prima lezione abbiamo visto che cos’è un LLM. Oggi lo apriamo e lo usiamo: dove si trova, che cosa non scriverci, chi scrive e chi disegna, come si scrive un prompt, perché a un certo punto dimentica e che cosa c’è dietro le quinte.</p></div>
+                <div class="lesson-opening"><span class="section-meta">SECONDA LEZIONE · 4 ORE</span><h3>Dentro ChatGPT.</h3><p>Nella prima lezione abbiamo visto che cos’è un LLM. Oggi lo apriamo e lo usiamo: dove si trova, che cosa non scriverci, perché a un certo punto dimentica, chi scrive e chi disegna, come si scrive un prompt e che cosa c’è dietro le quinte.</p></div>
 
                 <h4 class="ap-titolo" id="lez2-aprire"><span>02 / A</span>Aprire ChatGPT</h4>
-                <p class="ap-testo">ChatGPT si usa in tre modi. Le chat sono le stesse ovunque: se entri con lo stesso account, ritrovi tutto.</p>
+                <p class="ap-testo">ChatGPT si apre in tre posti: <strong>chatgpt.com</strong> nel browser (in aula usiamo questo), l’<strong>app del telefono</strong> e l’<strong>app del computer</strong> (Windows e Mac). Dentro ha tre funzioni, <strong>Chat, Work e Codex</strong>, e non tutte ti seguono da un posto all’altro.</p>
                 <div class="ap-schede">
-                  <section><span>Browser</span><h5>chatgpt.com</h5><p>Funziona su qualunque computer, senza installare niente. <strong>In aula usiamo questo.</strong></p></section>
-                  <section><span>Telefono</span><h5>L’app</h5><p>Per iPhone e Android. Comoda per parlarci a voce o per fotografare quello che vuoi chiedere.</p></section>
-                  <section><span>Computer</span><h5>L’app del computer</h5><p>Per Windows e Mac. Una finestra sua, sempre a portata di mano mentre lavori con altri programmi.</p></section>
+                  <section><span>Chat</span><h5>Le risposte</h5><p>La conversazione normale: domande, spiegazioni, idee, testi brevi. <strong>Le chat ti seguono</strong>: entri con lo stesso account e le ritrovi nel browser, sul telefono e nell’app del computer.</p></section>
+                  <section><span>Work</span><h5>Il lavoro finito</h5><p>Un agente per i lavori lunghi, a più passaggi, che finiscono in un file: una ricerca, un’analisi, un documento, un foglio di calcolo, una presentazione. Nell’app del computer può usare anche i file e i programmi del tuo computer, ma solo se gli dai il permesso. <strong>Se lavora online, lo ritrovi ovunque; se ha lavorato sui file del tuo computer, lo ritrovi solo lì.</strong></p></section>
+                  <section><span>Codex</span><h5>Il codice</h5><p>Scrive e corregge programmi, lancia comandi, lavora sulle cartelle dei progetti. Sta nell’app del computer e ha una cronologia sua, <strong>separata dalle chat</strong>. Dal telefono lo raggiungi solo con la scheda «Remote», a computer acceso: le sue chat non compaiono nella cronologia del browser.</p></section>
                 </div>
+                <p class="ap-testo ap-sotto"><strong>Chat o Work?</strong> Parti dalla Chat quando stai ancora capendo che cosa vuoi: una domanda, un’idea da discutere, un testo da sistemare. Passa a Work quando sai già che cosa ti serve e vuoi un risultato finito, che richiede molti passaggi: «cerca, confronta e fammi una tabella», «dai miei appunti fammi le slide». Work ci mette di più e usa di più i limiti del tuo piano: per una domanda veloce è sprecato.</p>
+                <details class="ap-apri">
+                  <summary>Approfondisci · Remote: Codex dal telefono</summary>
+                  <div>
+                    <p>Codex lavora sul tuo computer, sulle sue cartelle. Remote è il modo di <strong>seguirlo e dargli istruzioni dal telefono</strong>, mentre il lavoro continua a girare sul computer: il telefono fa da telecomando.</p>
+                    <ol>
+                      <li><strong>Sul computer</strong>, nell’app di ChatGPT: Impostazioni → Connessioni → «Controlla questo Mac o PC», poi «Configura» e consenti le connessioni. Compare un codice QR.</li>
+                      <li><strong>Sul telefono</strong>, nell’app di ChatGPT aggiornata, con lo stesso account: inquadra il codice QR.</li>
+                      <li>Da quel momento il computer compare nell’app del telefono, nella sezione <strong>Codex</strong> (nelle versioni più vecchie si chiama «Remote»).</li>
+                    </ol>
+                    <p>Funziona solo se il computer è <strong>acceso, collegato a internet e con l’app aperta</strong>: se va in standby, il telefono perde il collegamento finché non si riaccende. Le chat di Codex restano sul computer: non compaiono nella cronologia del browser.</p>
+                    <p class="ap-nota">I nomi dei menu li ho tradotti dall’inglese («Settings → Connections → Control this Mac or PC»): nell’app italiana possono essere un po’ diversi. Fonte: <a href="https://learn.chatgpt.com/docs/remote-connections" target="_blank" rel="noopener">OpenAI, collegamenti remoti</a>.</p>
+                  </div>
+                </details>
+                <details class="ap-apri">
+                  <summary>Approfondisci · I limiti del piano: come si consumano</summary>
+                  <div>
+                    <p>Ogni piano di ChatGPT ha dei <strong>limiti di utilizzo</strong>: quante cose puoi far fare in un certo tempo. Work e Codex <strong>pescano dalla stessa riserva</strong>: se ne usi tanto uno, resta meno per l’altro.</p>
+                    <ul>
+                      <li><strong>Si ricarica da sola</strong>: ci sono una finestra di 5 ore e una settimanale. Finita la riserva, aspetti la ricarica oppure, sui piani a pagamento più alti, compri crediti.</li>
+                      <li><strong>Consuma di più</strong>: un lavoro lungo, un modello più potente, più ragionamento, molti file da leggere o strumenti da usare. OpenAI lo dice chiaro: un lavoro lungo può consumare molto più di una richiesta breve.</li>
+                      <li><strong>Dove si vede</strong>: nelle impostazioni, alla voce sull’uso, con l’ora della prossima ricarica.</li>
+                    </ul>
+                    <p>Sul piano Go dell’Accademia i limiti sono più bassi e OpenAI non dà i numeri. Ricordate che l’account è condiviso: la riserva è una sola per tutta la postazione.</p>
+                    <p class="ap-nota">Fonti: <a href="https://learn.chatgpt.com/docs/pricing" target="_blank" rel="noopener">OpenAI, prezzi e limiti di Work e Codex</a> · <a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener">OpenAI, ChatGPT Work e Codex</a>.</p>
+                  </div>
+                </details>
+                <p class="ap-nota">Work è pensato per i piani a pagamento; sul piano Go dell’Accademia è limitato o assente, e i nomi cambiano spesso. Fonti: <a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener">OpenAI, ChatGPT Work e Codex</a> · <a href="https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app" target="_blank" rel="noopener">OpenAI, la nuova app per il computer</a> · <a href="https://help.openai.com/en/articles/20001548-agent-security-and-local-work-sync-in-chatgpt" target="_blank" rel="noopener">OpenAI, Work sul computer e sincronizzazione</a>.</p>
 
                 <h4 class="ap-titolo" id="lez2-postazione"><span>02 / B</span>La postazione dell’Accademia</h4>
                 <p class="ap-testo">In aula l’account è uno per postazione, e lo usate in tanti. Quindi sono <strong>in comune</strong> la cronologia delle chat, la memoria (quello che ChatGPT ricorda di chi lo usa) e i Progetti.</p>
                 <div class="ap-schede">
                   <section><span>Da non scrivere</span><h5>Niente di vostro</h5><p>Password, numeri di telefono, indirizzi, dati personali vostri o di altri, materiali riservati di un cliente. Chi si siede dopo di voi li può leggere.</p></section>
                   <section><span>La memoria</span><h5>Ricorda tutti</h5><p>ChatGPT può ricordare cose fra una chat e l’altra. Su un account condiviso ricorda quelle di tutti, e le regole di uno finiscono nelle risposte di un altro.</p></section>
-                  <section><span>Per le cose vostre</span><h5>La chat temporanea</h5><p>Non resta nella cronologia e non usa la memoria. Le conversazioni normali, invece, possono servire ad addestrare i modelli, se nessuno lo ha disattivato nelle impostazioni.</p></section>
+                  <section><span>Per le cose vostre</span><h5>La chat temporanea</h5><p>Non resta nella cronologia e non usa la memoria. Le conversazioni normali, invece, possono servire ad addestrare i modelli. Si può disattivare nelle impostazioni, ma su un account condiviso non sapete se qualcuno l’ha fatto.</p></section>
                 </div>
-                <p class="ap-nota">I nomi dei menu cambiano spesso: memoria e addestramento si trovano nelle impostazioni di ChatGPT.</p>
+                <details class="ap-apri">
+                  <summary>Approfondisci · Come si disattiva l’addestramento</summary>
+                  <div>
+                    <p>Sui piani personali di ChatGPT l’addestramento è <strong>acceso di partenza</strong>: le tue conversazioni possono servire a migliorare i modelli di OpenAI. Per spegnerlo:</p>
+                    <ol>
+                      <li><strong>Dal browser</strong>: clicca sul tuo profilo → Impostazioni → Controlli dati → spegni «Migliora il modello per tutti».</li>
+                      <li><strong>Dal telefono</strong>: apri il menu laterale, tocca il tuo profilo → Impostazioni → Controlli dati → stesso interruttore.</li>
+                    </ol>
+                    <ul>
+                      <li>Vale per <strong>tutto l’account</strong>, su tutti i dispositivi. Sull’account della postazione, quindi, vale per tutti quelli che lo usano.</li>
+                      <li>Le chat già fatte restano: spegnerlo non le cancella.</li>
+                      <li>Le <strong>chat temporanee</strong> non vengono usate per addestrare, ma OpenAI può tenerle fino a 30 giorni per sicurezza.</li>
+                      <li>Attenzione al pollice in su o in giù sotto le risposte: mandando il giudizio, la conversazione intera può essere usata per l’addestramento.</li>
+                    </ul>
+                    <p class="ap-nota">Nell’app inglese l’interruttore si chiama «Improve the model for everyone». I nomi dei menu cambiano spesso. Fonte: <a href="https://help.openai.com/en/articles/7730893-data-controls-faq" target="_blank" rel="noopener">OpenAI, controlli dei dati</a>.</p>
+                  </div>
+                </details>
 
-                <h4 class="ap-titolo" id="lez2-chi"><span>02 / C</span>Chi scrive e chi disegna</h4>
-                <p class="ap-testo">Dentro ChatGPT lavorano modelli diversi. La chat è un <strong>LLM</strong>: scrive e risponde. Quando chiedi un’immagine, passa la richiesta a un <strong>modello di immagini</strong>, che la disegna. Sono due cervelli diversi: <strong>se quello che scrive sembra aver capito, non è detto che abbia capito anche quello che disegna.</strong> Lì bisogna ingegnarsi e trovare strategie per farsi capire.</p>
+                <h4 class="ap-titolo" id="lez2-contesto"><span>02 / C</span>Il contesto della chat</h4>
+                <p class="ap-testo">Un LLM non ricorda la chat come la ricordiamo noi: a ogni risposta <strong>rilegge tutto</strong> quello che c’è sopra. Lo spazio che riesce a rileggere si chiama finestra di contesto, ed è limitato.</p>
                 <div class="ap-schede">
-                  <section><span>LLM</span><h5>Scrive</h5><p>Sceglie la parola più probabile dopo l’altra. Quando sbaglia, inventa con sicurezza: un dato, una citazione, un nome. Si chiama allucinazione.</p></section>
+                  <section><span>Perché dimentica</span><h5>La chat troppo lunga</h5><p>Quando la chat diventa lunghissima, le parti più vecchie vengono tagliate o riassunte. I dettagli dell’inizio si perdono, e il modello comincia a contraddirsi.</p></section>
+                  <section><span>Cosa fare</span><h5>Una chat nuova</h5><p>Quando cambi argomento o la chat si è allungata troppo, chiedi un riassunto, apri una chat nuova e incollalo all’inizio.</p></section>
+                  <section><span>Le regole fisse</span><h5>I Progetti</h5><p>Quello che vale sempre, come il brief o il tuo modo di lavorare, va nelle istruzioni di un Progetto: ogni chat del Progetto le rilegge.</p></section>
+                </div>
+
+                <h4 class="ap-titolo" id="lez2-chi"><span>02 / D</span>Chi scrive e chi disegna</h4>
+                <p class="ap-testo">Dentro ChatGPT lavorano modelli diversi. La chat è un <strong>LLM</strong>: scrive e risponde. Quando chiedi un’immagine, passa la richiesta a un <strong>modello di immagini</strong>, che la disegna. Sono due cervelli diversi: <strong>se quello che scrive sembra aver capito, non è detto che abbia capito anche quello che disegna.</strong> Lì bisogna ingegnarsi e trovare strategie per farsi capire: una è scrivere il prompt in un altro modo, come vediamo nella 02 / E.</p>
+                <div class="ap-schede">
+                  <section><span>LLM</span><h5>Scrive</h5><p>Sceglie la parola più probabile dopo l’altra. Quando sbaglia, inventa con sicurezza: un dato, una citazione, un nome. Succede perché sa che cosa suona probabile, non che cosa è vero. Si chiama allucinazione.</p></section>
                   <section><span>Modello di immagini</span><h5>Disegna</h5><p>Riceve il prompt e lo trasforma in un’immagine. La chat ti ha detto «ho capito», ma il disegno può ignorare un dettaglio, prendere una parola alla lettera o inventare tutto quello che non hai scritto.</p></section>
                   <section><span>Perché conta</span><h5>Lo strumento giusto</h5><p>Per le immagini ChatGPT non è l’unica strada: ci sono Gemini, Higgsfield e molti altri modelli. Si sceglie in base a cosa devi fare.</p></section>
                 </div>
@@ -201,17 +252,9 @@
                 </div>
                 <p class="ap-nota">Fonti: <a href="https://blog.google/technology/ai/nano-banana-pro/" target="_blank" rel="noopener">Google su Nano Banana Pro</a> · <a href="https://docs.bfl.ai/guides/usecases_t2i_json_prompting" target="_blank" rel="noopener">Black Forest Labs su FLUX.2 e il JSON</a> · <a href="https://ideogram.ai/blog/ideogram-4-json-prompting/" target="_blank" rel="noopener">Ideogram 4 e il JSON</a> · <a href="https://huggingface.co/briaai/FIBO" target="_blank" rel="noopener">Bria su FIBO</a>.</p>
 
-                <h4 class="ap-titolo" id="lez2-prompt"><span>02 / D</span>Due modi di scrivere un prompt</h4>
-                <p class="ap-testo">Lo stesso prompt si può scrivere a paragrafi, come un brief a un fotografo (<strong>narrativo</strong>), oppure mettendo ogni informazione in un cassetto con un nome (<strong>JSON</strong>). Nell’esperimento c’è il prompt vero di un mio ritratto, trasformato da una forma all’altra, e quattro ritratti dell’anno scorso generati nei due modi, da confrontare.</p>
+                <h4 class="ap-titolo" id="lez2-prompt"><span>02 / E</span>Due modi di scrivere un prompt</h4>
+                <p class="ap-testo">Il <strong>prompt</strong> è il testo con cui chiedi qualcosa all’IA. Lo stesso prompt si può scrivere a paragrafi, come un brief a un fotografo (<strong>narrativo</strong>), oppure mettendo ogni informazione in un cassetto con un nome (<strong>JSON</strong>). Il JSON non devi scriverlo a mano: puoi chiedere a ChatGPT di trasformare il tuo prompt. Nell’esperimento c’è il prompt vero di un mio ritratto, trasformato da una forma all’altra, e quattro ritratti dell’anno scorso generati nei due modi, da confrontare.</p>
                 <div class="ap-materiali"><div><span>Esperimento</span><strong>Narrativo o JSON</strong><p>Il prompt di Kimi Antonelli, poi Pedro Pascal e Florence Pugh a confronto.</p></div><a href="prompt/">Apri l’esperimento <span aria-hidden="true">↗</span></a></div>
-
-                <h4 class="ap-titolo" id="lez2-contesto"><span>02 / E</span>Il contesto della chat</h4>
-                <p class="ap-testo">Un LLM non ricorda la chat come la ricordiamo noi: a ogni risposta <strong>rilegge tutto</strong> quello che c’è sopra. Lo spazio che riesce a rileggere si chiama finestra di contesto, ed è limitato.</p>
-                <div class="ap-schede">
-                  <section><span>Perché dimentica</span><h5>La chat troppo lunga</h5><p>Quando la chat diventa lunghissima, le parti più vecchie vengono tagliate o riassunte. I dettagli dell’inizio si perdono, e il modello comincia a contraddirsi.</p></section>
-                  <section><span>Cosa fare</span><h5>Una chat nuova</h5><p>Quando cambi argomento o la chat si è allungata troppo, chiedi un riassunto, apri una chat nuova e incollalo all’inizio.</p></section>
-                  <section><span>Le regole fisse</span><h5>I Progetti</h5><p>Quello che vale sempre, come il brief o il tuo modo di lavorare, va nelle istruzioni di un Progetto: ogni chat del Progetto le rilegge.</p></section>
-                </div>
 
                 <h4 class="ap-titolo" id="lez2-dietro"><span>02 / F</span>Dietro le quinte: API, MCP e skill</h4>
                 <p class="ap-testo">Tre parole che sentirete sempre più spesso. Servono a collegare l’IA agli altri programmi e a darle istruzioni che non devi ripetere ogni volta.</p>
@@ -224,9 +267,6 @@
 
                 <h4 class="ap-titolo" id="lez2-higgsfield"><span>02 / G</span>Higgsfield e gli altri modelli</h4>
                 <p class="ap-testo"><strong>Higgsfield non è un modello</strong>: è una piattaforma che raccoglie tanti modelli di immagini e video (Nano Banana Pro di Google, Seedream, Flux e altri) e li fa usare pagando a crediti. Ogni modello ha un suo carattere: alcuni sono più fotografici, altri più bravi con le scritte, altri più veloci ed economici.</p>
-                <div class="ap-schede ap-compito">
-                  <section><span>Per la prossima volta</span><h5>Un modello a gruppo</h5><p>Ogni gruppo sceglie un modello di immagini e porta una scheda: che cosa fa bene, quanto costa, se si può provare gratis, un’immagine di prova e un limite che avete trovato.</p></section>
-                </div>
               </div>
             </details>
           </div>
