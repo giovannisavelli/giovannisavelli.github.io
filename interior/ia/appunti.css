@@ -42,3 +42,10 @@ body.ai-page .ap-schede section .ap-apri p, body.ai-page .ap-schede section .ap-
 body.ai-page .ap-schede section .ap-apri ol, body.ai-page .ap-schede section .ap-apri ul { padding-left: 18px; }
 /* l’animazione di API e MCP dentro gli appunti */
 body.ai-page .ap-anim { margin-top: 18px; }
+/* le schede con un «Approfondisci»: il pulsante sta sempre in fondo, allineato fra schede vicine */
+body.ai-page .ap-schede section:has(> .ap-apri) { display: flex; flex-direction: column; }
+body.ai-page .ap-schede section:has(> .ap-apri) > p { margin-bottom: 16px; }
+body.ai-page .ap-schede section > .ap-apri { margin-top: auto; }
+/* un testo da copiare (istruzioni di un Progetto, un prompt) */
+body.ai-page .ap-esempio { max-width: 860px; margin: 0 0 18px; padding: 18px 22px; border-left: 3px solid var(--green, #77e7b7); border-radius: 0 12px 12px 0; background: rgba(119,231,183,.06); color: #e3ece6; font: 400 14.5px/1.7 'Geist Mono', monospace; }
+body.ai-page .ap-testo a { color: var(--green, #77e7b7); }
