@@ -34,3 +34,11 @@ body.ai-page .ap-apri ol, body.ai-page .ap-apri ul { margin: 0 0 12px; padding-l
 body.ai-page .ap-apri li { margin: 0 0 6px; }
 body.ai-page .ap-apri strong { color: #edf1ed; }
 body.ai-page .ap-apri .ap-nota { margin: 4px 0 0; color: #8b9c90; font-size: 13px; }
+/* «Approfondisci» dentro una scheda: si apre lì, sotto il testo a cui si riferisce */
+body.ai-page .ap-schede section .ap-apri { margin: 16px 0 0; background: rgba(119,231,183,.04); border-color: rgba(119,231,183,.24); }
+body.ai-page .ap-schede section .ap-apri summary { min-height: 42px; padding: 0 14px; font-size: 14px; }
+body.ai-page .ap-schede section .ap-apri > div { padding: 2px 14px 14px; }
+body.ai-page .ap-schede section .ap-apri p, body.ai-page .ap-schede section .ap-apri li { font-size: 14px; }
+body.ai-page .ap-schede section .ap-apri ol, body.ai-page .ap-schede section .ap-apri ul { padding-left: 18px; }
+/* l’animazione di API e MCP dentro gli appunti */
+body.ai-page .ap-anim { margin-top: 18px; }

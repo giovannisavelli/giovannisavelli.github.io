@@ -16,11 +16,14 @@
    - un indirizzo che punta a qualcosa DENTRO una scheda (#lezione-3) apre quella scheda,
      apre i <details> che lo contengono e ci porta lì, sotto le barre in alto;
    - frecce, Home e Fine spostano la scheda da tastiera;
-   - la barra prende la classe «attaccata» quando resta in alto: lo stile la rende piena;
+   - la barra prende la classe «attaccata» quando resta in alto: lo stile la rende di vetro (--vetro in studio.css);
    - a ogni cambio manda l'evento «scheda» (event.detail.scheda) a chi deve fare qualcosa
      (fermare un video, ridisegnare un percorso...).
    - Schede.risolvi(funzione): una pagina può insegnare indirizzi speciali. La funzione riceve
      il nome (senza #) e restituisce { scheda, poi } oppure niente.
+   - ritorno dagli esperimenti: quando clicchi un link verso un'altra pagina del sito (un
+     esperimento, un'app), la pagina si ricorda scheda, parti aperte e punto. Se poi torni da
+     quella pagina (con «Torna al corso» o col tasto Indietro), riparti esattamente da lì.
 
    Va caricato nel <head> senza defer, così le pagine possono usare Schede subito.
    ===================================================================== */
@@ -136,6 +139,30 @@
     addEventListener('popstate', () => daIndirizzo(true));
     addEventListener('hashchange', () => daIndirizzo(true));
 
+    // prima di andare in un'altra pagina del sito, ricorda dove eri
+    const RITORNO = 'schede-ritorno';
+    document.addEventListener('click', e => {
+      if (e.button !== 0) return;
+      const a = e.target.closest('a[href]');
+      if (!a) return;
+      let u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+      if (u.origin !== location.origin || u.pathname === location.pathname) return;
+      const tutti = [...document.querySelectorAll('details')];
+      try {
+        sessionStorage.setItem(RITORNO, JSON.stringify({
+          pagina: location.pathname, verso: u.pathname, scheda: Schede.aperta(),
+          aperti: tutti.map((d, i) => d.open ? i : -1).filter(i => i >= 0), y: scrollY, t: Date.now()
+        }));
+      } catch (err) { /* senza sessionStorage si torna come prima */ }
+    }, true);
+    let ritorno = null;
+    try {
+      const r = JSON.parse(sessionStorage.getItem(RITORNO) || 'null');
+      let da = ''; try { da = new URL(document.referrer).pathname; } catch (err) {}
+      if (r && r.pagina === location.pathname && da && da === r.verso && pannelli.has(r.scheda) && Date.now() - r.t < 6 * 3600e3) ritorno = r;
+      if (r && r.pagina === location.pathname) sessionStorage.removeItem(RITORNO);
+    } catch (err) {}
+
     // la barra sa quando è attaccata in alto
     const attacca = () => {
       const s = getComputedStyle(barra), r = barra.getBoundingClientRect();
@@ -145,11 +172,45 @@
     addEventListener('resize', attacca, { passive: true });
     attacca();
 
-    daIndirizzo(false);
+    if (ritorno) {
+      // si torna da un esperimento: stessa scheda, stesse parti aperte, stesso punto
+      history.replaceState(null, '', location.pathname + location.search + '#' + ritorno.scheda);
+      mostra(ritorno.scheda);
+      const tutti = [...document.querySelectorAll('details')];
+      ritorno.aperti.forEach(i => { if (tutti[i]) tutti[i].open = true; });
+      // la pagina finisce di montarsi a pezzi (password, scene 3D, immagini): si riprova finché si arriva al punto
+      let prove = 0;
+      const vaiLi = () => {
+        scrollTo({ top: ritorno.y, behavior: 'instant' });
+        if (Math.abs(scrollY - ritorno.y) > 4 && ++prove < 25) setTimeout(vaiLi, 120);
+      };
+      if (document.readyState === 'complete') vaiLi(); else addEventListener('load', vaiLi, { once: true });
+    } else daIndirizzo(false);
     // con un indirizzo (#lezione-3) si arriva lì quando la pagina è finita di caricare
-    if (location.hash) {
+    if (location.hash && !ritorno) {
       if (document.readyState === 'complete') daIndirizzo(true);
       else addEventListener('load', () => daIndirizzo(true), { once: true });
+    }
+    // solo per le revisioni: ?trova=una frase apre la scheda che la contiene e la evidenzia
+    const frase = new URLSearchParams(location.search).get('trova');
+    if (frase) {
+      const cerca = () => {
+        const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n = w.nextNode(); n; n = w.nextNode()) {
+          const i = n.data.indexOf(frase); if (i < 0) continue;
+          const pannello = n.parentElement.closest('[data-scheda]:not(button)');
+          if (pannello) mostra(pannello.dataset.scheda);
+          for (let d = n.parentElement.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+          const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + frase.length);
+          const m = document.createElement('mark');
+          m.style.cssText = 'background:#f6e98a;color:#111;outline:3px solid #f6e98a;border-radius:3px;scroll-margin:40vh';
+          r.surroundContents(m);
+          setTimeout(() => m.scrollIntoView({ block: 'center' }), 60);
+          return;
+        }
+      };
+      if (document.readyState === 'complete') setTimeout(cerca, 150);
+      else addEventListener('load', () => setTimeout(cerca, 150), { once: true });
     }
   }
 
