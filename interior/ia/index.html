@@ -56,8 +56,8 @@
       "Chi scrive e chi disegna: LLM e modelli di immagini",
       "Esperimento: lo stesso prompt, narrativo e JSON",
       "Dietro le quinte: API, MCP e skill",
-      "Higgsfield e gli altri modelli di immagini",
-      "Esercizio in aula"
+      "Come nasce un’immagine, e perché si sceglie il modello",
+      "Higgsfield e gli altri siti che raccolgono i modelli"
      ]
     }
    }
@@ -166,7 +166,7 @@
             <details class="lesson-note" id="lezione-2" name="appunti-lezioni">
               <summary><span class="lesson-note-number">02</span><span class="lesson-note-main"><strong>Dentro ChatGPT: prompt e strumenti</strong><small>Seconda lezione · in preparazione</small></span><span class="lesson-note-toggle" aria-hidden="true"></span></summary>
               <div class="lesson-note-content">
-                <div class="lesson-opening"><span class="section-meta">SECONDA LEZIONE · 4 ORE</span><h3>Dentro ChatGPT.</h3><p>Nella prima lezione abbiamo visto che cos’è un LLM. Oggi lo apriamo e lo usiamo: dove si trova, che cosa non scriverci, perché a un certo punto dimentica, chi scrive e chi disegna, come si scrive un prompt e che cosa c’è dietro le quinte.</p></div>
+                <div class="lesson-opening"><span class="section-meta">SECONDA LEZIONE · 4 ORE</span><h3>Dentro ChatGPT.</h3><p>Nella prima lezione abbiamo visto che cos’è un LLM. Oggi lo apriamo e lo usiamo: dove si trova, che cosa non scriverci, perché a un certo punto dimentica, chi scrive e chi disegna, come si scrive un prompt, che cosa c’è dietro le quinte e come nasce un’immagine.</p></div>
 
                 <h4 class="ap-titolo" id="lez2-aprire"><span>02 / A</span>Aprire ChatGPT</h4>
                 <p class="ap-testo">ChatGPT si apre in tre posti: <strong>chatgpt.com</strong> nel browser (in aula usiamo questo), l’<strong>app del telefono</strong> e l’<strong>app del computer</strong> (Windows e Mac). Dentro ha tre funzioni, <strong>Chat, Work e Codex</strong>, e non tutte ti seguono da un posto all’altro.</p>
@@ -230,12 +230,20 @@
                 </details>
 
                 <h4 class="ap-titolo" id="lez2-contesto"><span>02 / C</span>Il contesto della chat</h4>
-                <p class="ap-testo">Un LLM non ricorda la chat come la ricordiamo noi: a ogni risposta <strong>rilegge tutto</strong> quello che c’è sopra. Lo spazio che riesce a rileggere si chiama finestra di contesto, ed è limitato.</p>
+                <p class="ap-testo">Un LLM non ricorda la chat come la ricordiamo noi. Non ha una memoria che si riempie piano piano: <strong>a ogni risposta rilegge da capo tutto quello che c’è sopra</strong>, le tue domande, le sue risposte, i file che hai allegato. Poi scrive la parola successiva. Lo spazio che riesce a rileggere si chiama <strong>finestra di contesto</strong>, si misura in token (pezzi di parola) ed è limitato.</p>
+                <p class="ap-testo ap-sotto">Immaginalo come un foglio su cui è scritta tutta la conversazione. Ogni volta che rispondi, il foglio si allunga. Quando non ci sta più, qualcosa va tolto: o si tagliano le righe più vecchie, o si riassumono in poche righe. Nei due casi i dettagli dell’inizio si perdono.</p>
                 <div class="ap-schede">
-                  <section><span>Perché dimentica</span><h5>La chat troppo lunga</h5><p>Quando la chat diventa lunghissima, le parti più vecchie vengono tagliate o riassunte. I dettagli dell’inizio si perdono, e il modello comincia a contraddirsi.</p></section>
-                  <section><span>Cosa fare</span><h5>Una chat nuova</h5><p>Quando cambi argomento o la chat si è allungata troppo, chiedi un riassunto, apri una chat nuova e incollalo all’inizio.</p></section>
-                  <section><span>Le regole fisse</span><h5>I Progetti</h5><p>Quello che vale sempre, come il brief o il tuo modo di lavorare, va nelle istruzioni di un Progetto: ogni chat del Progetto le rilegge.</p></section>
+                  <section><span>Un esempio</span><h5>Il brief del primo messaggio</h5><p>Al primo messaggio scrivi il brief: colori, materiali, luce. Dopo una sessione lunga, con decine di prompt e immagini, le risposte cominciano a dimenticare un colore o un materiale. Non è distrazione: quella parte del foglio non c’è più, oppure è stata riassunta in due parole.</p></section>
+                  <section><span>Anche prima della fine</span><h5>Il centro si perde</h5><p>Anche quando tutto sta nel foglio, il modello presta più attenzione all’inizio e alla fine che al centro. Una regola scritta a metà di una chat lunga pesa meno di una scritta all’ultimo messaggio.</p></section>
+                  <section><span>Si chiama compattare</span><h5>Il riassunto automatico</h5><p>Alcuni assistenti, quando il foglio è pieno, lo riassumono da soli e ripartono dal riassunto. In Claude Code si chiama proprio «compattare». È utile, ma il riassunto lo decide il modello: quello che per te era importante può sparire.</p></section>
                 </div>
+                <p class="ap-testo ap-sotto"><strong>Come te ne accorgi.</strong> Ripete una cosa già scartata, si contraddice, rifà un errore che avevi corretto, dimentica un vincolo del brief. A quel punto insistere nella stessa chat peggiora le cose.</p>
+                <div class="ap-schede">
+                  <section><span>Cosa fare</span><h5>Una chat nuova</h5><p>Quando cambi argomento o la chat si è allungata troppo, chiedi un riassunto di quello che avete deciso, apri una chat nuova e incollalo all’inizio. Il riassunto controllalo tu: dentro deve esserci quello che conta per te.</p></section>
+                  <section><span>Le regole fisse</span><h5>I Progetti</h5><p>Quello che vale sempre, come il brief o il tuo modo di lavorare, va nelle istruzioni di un Progetto: ogni chat del Progetto le rilegge da capo, quindi non si perdono.</p></section>
+                  <section><span>Le cose importanti</span><h5>Ripetile alla fine</h5><p>Se un vincolo conta, riscrivilo nel messaggio in cui serve, invece di sperare che il modello lo ritrovi venti messaggi più su.</p></section>
+                </div>
+                <p class="ap-nota">Il calo di attenzione al centro è stato misurato in uno studio del 2023: <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">Lost in the Middle</a> (Stanford e altri). La grandezza della finestra cambia da un modello all’altro e da un piano all’altro.</p>
 
                 <h4 class="ap-titolo" id="lez2-chi"><span>02 / D</span>Chi scrive e chi disegna</h4>
                 <p class="ap-testo">Dentro ChatGPT lavorano modelli diversi. La chat è un <strong>LLM</strong>: scrive e risponde. Quando chiedi un’immagine, passa la richiesta a un <strong>modello di immagini</strong>, che la disegna. Sono due cervelli diversi: <strong>se quello che scrive sembra aver capito, non è detto che abbia capito anche quello che disegna.</strong> Lì bisogna ingegnarsi e trovare strategie per farsi capire: una è scrivere il prompt in un altro modo, come vediamo nella 02 / E.</p>
@@ -265,8 +273,41 @@
                 </div>
                 <div class="ap-materiali"><div><span>Glossario</span><strong>API e MCP, passo passo</strong><p>Le animazioni con lo sportello e il pannello di pulsanti.</p></div><a href="#glossario">Apri il glossario <span aria-hidden="true">↗</span></a></div>
 
-                <h4 class="ap-titolo" id="lez2-higgsfield"><span>02 / G</span>Higgsfield e gli altri modelli</h4>
-                <p class="ap-testo"><strong>Higgsfield non è un modello</strong>: è una piattaforma che raccoglie tanti modelli di immagini e video (Nano Banana Pro di Google, Seedream, Flux e altri) e li fa usare pagando a crediti. Ogni modello ha un suo carattere: alcuni sono più fotografici, altri più bravi con le scritte, altri più veloci ed economici.</p>
+                <h4 class="ap-titolo" id="lez2-immagine"><span>02 / G</span>Come nasce un’immagine</h4>
+                <p class="ap-testo">Spiegato in modo semplice. Molti modelli di immagini sono stati addestrati su milioni di immagini, ognuna con la sua descrizione. Hanno imparato una cosa sola: <strong>togliere il rumore</strong>. Quando generi, il modello parte da un’immagine fatta solo di puntini a caso, come la neve di un vecchio televisore, e la ripulisce a passi, decine di volte. A ogni passo il prompt gli dice verso che cosa ripulire: «una cucina», «luce da sinistra», «legno chiaro».</p>
+                <div class="ap-schede">
+                  <section><span>Il rumore di partenza</span><h5>Il seed</h5><p>I puntini di partenza sono decisi da un numero, il seed. Stesso prompt e stesso seed danno la stessa immagine; seed diverso, immagine diversa. Per questo lo stesso prompt dà ogni volta un risultato nuovo.</p></section>
+                  <section><span>Chi legge il prompt</span><h5>Un lettore dentro il modello</h5><p>Il prompt non arriva al modello come testo: prima lo legge un piccolo modello di linguaggio che lo trasforma in numeri. Nei modelli più recenti, come Nano Banana Pro, a leggerlo è un LLM vero (Gemini), e per questo capisce frasi lunghe e ragionate.</p></section>
+                  <section><span>Quello che non scrivi</span><h5>Lo inventa</h5><p>Quello che il prompt non dice, il modello lo riempie con quello che ha visto più spesso. È l’esperimento della Varianza: più parti lasci vuote, più le immagini cambiano da una generazione all’altra.</p></section>
+                </div>
+                <p class="ap-nota">È una semplificazione: si chiama «diffusione» ed è il metodo di molti modelli. Alcune aziende, come Google per Nano Banana, non spiegano nel dettaglio come funzionano i loro.</p>
+
+                <h4 class="ap-titolo" id="lez2-modello"><span>02 / H</span>Scegliere il modello</h4>
+                <p class="ap-testo">ChatGPT ha il suo modello di immagini e non te ne fa scegliere un altro. Ma i modelli sono tanti, fatti da aziende diverse, e ognuno ha un carattere: <strong>alcuni sono più fotografici, altri più bravi con le scritte, altri seguono meglio le immagini di riferimento, altri sono più veloci ed economici.</strong> Abbiamo visto che leggono anche il prompt in modo diverso. Scegliere il modello è una scelta di progetto, come scegliere l’obiettivo di una macchina fotografica.</p>
+                <div class="ap-schede">
+                  <section><span>Google</span><h5>Nano Banana Pro</h5><p>Ragiona sul prompt, legge bene le scritte e le immagini di riferimento. Lo uso per quasi tutto.</p></section>
+                  <section><span>Black Forest Labs · ByteDance</span><h5>FLUX · Seedream</h5><p>FLUX è molto controllabile, anche con il JSON. Seedream è di ByteDance, l’azienda di TikTok, ed è forte su più immagini di riferimento insieme.</p></section>
+                  <section><span>Modelli della casa</span><h5>Soul · Mystic</h5><p>Alcune piattaforme hanno anche un modello loro: Soul di Higgsfield, pensato per moda e ritratti; Mystic di Freepik.</p></section>
+                </div>
+
+                <h4 class="ap-titolo" id="lez2-higgsfield"><span>02 / I</span>Higgsfield e gli altri siti che raccolgono i modelli</h4>
+                <p class="ap-testo"><strong>Higgsfield non è un modello</strong>: è una piattaforma che ne raccoglie tanti, di immagini e di video, in un solo posto. Apri la pagina, scegli il modello da un menu, scrivi il prompt, alleghi i riferimenti e paghi a crediti. Lo stesso prompt lo puoi provare con tre modelli diversi senza cambiare sito.</p>
+                <p class="ap-testo ap-sotto"><strong>Come funziona dietro le quinte.</strong> Quasi sempre la piattaforma i modelli non li possiede: li prende in affitto. Quando premi «genera», il sito manda il tuo prompt e le tue immagini all’<a href="#glossario">API</a> di chi ha fatto il modello (Google per Nano Banana, Black Forest Labs per FLUX, ByteDance per Seedream). L’azienda genera l’immagine, la rimanda al sito e si fa pagare. Il sito la mostra a te e ti scala i crediti.</p>
+                <div class="ap-schede">
+                  <section><span>Il pregio</span><h5>Tutto in un posto</h5><p>Un solo abbonamento, una sola cronologia, gli stessi riferimenti per tutti i modelli. Spesso ci sono anche strumenti in più: lavagne a nodi, ingrandimento, video.</p></section>
+                  <section><span>I crediti</span><h5>Non sono euro</h5><p>Ogni modello consuma un numero diverso di crediti, e cambia con la risoluzione e la durata. Il prezzo vero di un’immagine lo scopri solo facendo il conto.</p></section>
+                  <section><span>I tuoi file</span><h5>Passano da due aziende</h5><p>Prompt e immagini caricate li vede la piattaforma e li vede chi ha fatto il modello. Ognuna ha le sue condizioni: alcune, nei piani base, possono usare i file caricati per migliorare i loro servizi. Con il lavoro di un cliente, leggile prima.</p></section>
+                </div>
+                <p class="ap-testo ap-sotto"><strong>Quali ce ne sono.</strong> Sono tanti e cambiano di mese in mese. Questi sono tra i più usati:</p>
+                <div class="ap-schede">
+                  <section><span>Quello che uso io</span><h5>Higgsfield</h5><p>Immagini e video: Nano Banana Pro, Seedream, FLUX, Kling, Veo e altri, più il suo modello Soul.</p></section>
+                  <section><span>Immagini, video, ingrandimento</span><h5>Krea</h5><p>Tanti modelli di immagini e di video (Nano Banana, FLUX, Veo, Kling, Seedance) e strumenti per lavorare in tempo reale.</p></section>
+                  <section><span>Dentro Adobe</span><h5>Adobe Firefly</h5><p>Oltre ai modelli Firefly di Adobe offre i «modelli partner»: Nano Banana di Google, FLUX, GPT Image, Runway e altri. Comodo se lavori già con Photoshop.</p></section>
+                  <section><span>Immagini e grafica</span><h5>Freepik</h5><p>Nasce come archivio di immagini. Oggi ha un generatore con Nano Banana, Seedream, FLUX, Ideogram e il suo Mystic. Alcune sue pagine ora si chiamano Magnific.</p></section>
+                  <section><span>Lavagna a nodi</span><h5>Weave di Figma</h5><p>Colleghi riferimenti, modelli e risultati come blocchi su una lavagna, e il lavoro resta ripetibile. Ne parliamo negli <a href="#strumenti">Strumenti</a>.</p></section>
+                  <section><span>Per chi programma</span><h5>fal e Replicate</h5><p>Tanti modelli, ma senza interfaccia: si chiamano dalle loro API. Li usa chi costruisce app e siti.</p></section>
+                </div>
+                <p class="ap-nota">Elenchi verificati sulle pagine ufficiali a novembre 2026: <a href="https://higgsfield.ai/enterprise-help-center/platform/ai-models" target="_blank" rel="noopener">Higgsfield</a> · <a href="https://www.krea.ai/docs/user-guide/features/model-overview.md" target="_blank" rel="noopener">Krea</a> · <a href="https://helpx.adobe.com/creative-cloud/apps/generative-ai/non-adobe-models-in-adobe-products.html" target="_blank" rel="noopener">Adobe, modelli partner</a> · <a href="https://www.freepik.com/ai/docs/image-ai-models" target="_blank" rel="noopener">Freepik</a>. I modelli disponibili cambiano spesso.</p>
               </div>
             </details>
           </div>
