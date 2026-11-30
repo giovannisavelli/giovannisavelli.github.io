@@ -147,18 +147,69 @@
       </section>
       <section class="course-panel" role="tabpanel" id="tab-appunti" data-scheda="appunti" aria-labelledby="btn-appunti" hidden>
         <section class="course-block notes-block" id="appunti" aria-labelledby="notes-title">
-          <div class="section-heading"><span class="section-meta">IL PICCOLO MANUALE DEL CORSO</span><h2 id="notes-title">Appunti delle lezioni</h2><p>Apri la traccia di una lezione per ritrovare spiegazioni ed esercizi. La prima scheda verrà aggiornata dopo l'incontro in aula.</p></div>
+          <div class="section-heading"><span class="section-meta">IL PICCOLO MANUALE DEL CORSO</span><h2 id="notes-title">Appunti delle lezioni</h2><p>Apri una lezione per ritrovare spiegazioni ed esercizi.</p></div>
           <div class="lesson-notes" role="group" aria-label="Appunti delle lezioni">
             <details class="lesson-note" id="lezione-1" name="appunti-lezioni">
-              <summary><span class="lesson-note-number">01</span><span class="lesson-note-main"><strong>Gli LLM e gli strumenti</strong><small>Prima lezione · traccia iniziale</small></span><span class="lesson-note-toggle" aria-hidden="true"></span></summary>
+              <summary><span class="lesson-note-number">01</span><span class="lesson-note-main"><strong>Gli LLM e gli strumenti</strong><small>Prima lezione</small></span><span class="lesson-note-toggle" aria-hidden="true"></span></summary>
               <div class="lesson-note-content">
-                <div class="lesson-opening"><span class="section-meta">PRIMA LEZIONE · 4 ORE</span><h3>Una frase alla volta.</h3><p>Partiamo da un'analogia semplice per capire come il contesto orienta una risposta. La useremo come punto di partenza, non come descrizione completa di un LLM.</p></div>
-        <div class="lesson-track" aria-label="Percorso iniziale della prima lezione">
-          <article class="lesson-step"><span class="step-index">01 / A</span><div><h3>Una frase, un pezzo alla volta</h3><p>Un’analogia umana per introdurre gli LLM: ogni parola proposta cambia il contesto disponibile per la successiva. È una semplificazione; i modelli lavorano con token, che non coincidono sempre con parole intere.</p></div></article>
-          <article class="lesson-step"><span class="step-index">01 / B</span><div><h3>Il prompt dà una direzione</h3><p>La stessa immagine può ricevere descrizioni diverse. Una richiesta più precisa orienta lo sguardo e restringe le continuazioni plausibili, senza garantire da sola una risposta corretta.</p></div></article>
-          <article class="lesson-step"><span class="step-index">01 / C</span><div><h3>La frase a gruppi</h3><p>Più gruppi costruiscono una frase a turni sulla stessa immagine. Ripetono l’esercizio con tre consegne sempre più mirate e confrontano ciò che hanno scritto.</p><a href="#vibe-coding">Vai all’esercizio <span aria-hidden="true">↗</span></a></div></article>
-          <article class="lesson-step"><span class="step-index">01 / D</span><div><h3>Gli strumenti in Accademia</h3><p>In aula avete ChatGPT Go: che cosa permette, che limiti ha e come si colloca rispetto a Claude e agli altri strumenti che incontreremo.</p><a href="#strumenti">Vai agli strumenti <span aria-hidden="true">↗</span></a></div></article>
-        </div>
+                <div class="lesson-opening"><span class="section-meta">PRIMA LEZIONE · 4 ORE</span><h3>Tu sei il Ghost.</h3><p>Siamo partiti da voi: che esperienza avete con l’IA e che cosa vi aspettate dal corso. Poi vi ho raccontato come lavoro io, da dove viene l’idea di Shell e Ghost, che cos’è un LLM, e abbiamo costruito una frase a gruppi. In fondo, gli strumenti che avete in Accademia.</p></div>
+
+                <h4 class="ap-titolo" id="lez1-io"><span>01 / A</span>Come lavoro io con l’IA</h4>
+                <p class="ap-testo">Con l’IA non costruisco niente da zero: non faccio chip o schede elettroniche. Uso pezzi che esistono già, cioè ChatGPT, Claude, i computer, i file su Drive, e li monto intorno al mio modo di pensare e di lavorare. Come <strong>un’armatura a mia immagine e somiglianza</strong>: più contesto, regole ed esempi le do, più lavora come lavorerei io.</p>
+                <div class="ap-schede">
+                  <section><span>Il cervello centrale</span><h5>File che tutti rileggono</h5><p>Le regole e lo stato dei miei lavori stanno in file su Google Drive. Gli assistenti con cui lavoro li rileggono a ogni sessione e, alla fine, scrivono cosa hanno fatto. Così posso cambiare computer o assistente senza rispiegare niente.</p></section>
+                  <section><span>Com’è nato</span><h5>Regola dopo regola</h5><p>Non l’ho scritto in un giorno. È nato a fine settembre, durante un lavoro per un cliente, quando ho dovuto passare il lavoro da un computer all’altro: l’altro assistente non vedeva la chat. Da lì è cresciuto col tempo, una regola alla volta, quasi sempre da un errore.</p></section>
+                  <section><span>Chi lo scrive</span><h5>L’assistente, o io</h5><p>Ci finisce quello che l’assistente ritiene importante per il futuro, oppure quello che gli chiedo io di ricordare. Il modello non cambia: cambia l’ambiente di lavoro che gli costruisco intorno.</p></section>
+                </div>
+                <div class="ap-materiali"><div><span>Simulazione</span><strong>Il mio ecosistema</strong><p>Come lavorano insieme assistenti, computer, progetti e cervello centrale. Tocca la sfera per vedere com’è nato.</p></div><a href="../../app/ecosistema/">Apri l’ecosistema <span aria-hidden="true">↗</span></a></div>
+
+                <h4 class="ap-titolo" id="lez1-ghost"><span>01 / B</span>Il filo del corso: Shell e Ghost</h4>
+                <p class="ap-testo">L’idea viene dal <strong>cyberpunk</strong>, un genere di fantascienza nato negli anni Ottanta. Il suo motto è «high tech, low life»: tecnologia altissima, vita bassa. Città enormi piene di insegne al neon, aziende più potenti dei governi, corpi potenziati con protesi. La parola viene da un racconto di Bruce Bethke del 1983. Il film che dà il nome al nostro filo è <em>Ghost in the Shell</em> (1995).</p>
+                <div class="ap-schede">
+                  <section><span>Shell</span><h5>L’armatura</h5><p>Programmi, modelli e assistenti. Sono potenti e cambiano ogni anno: quello che impariamo oggi su uno strumento, fra un anno sarà diverso.</p></section>
+                  <section><span>Ghost</span><h5>Quello che resta tuo</h5><p>Quello che sai, che ricordi e che sai giudicare: l’occhio, la conoscenza dei materiali e dello spazio, la capacità di capire se un risultato va bene. Il corso allena l’armatura e anche chi la guida.</p></section>
+                  <section><span>Il rischio</span><h5>Una superficie e basta</h5><p>Un’immagine convincente non è ancora una scelta di progetto. Se dietro non ci sono conoscenze per valutarla, resta una superficie.</p></section>
+                </div>
+                <div class="ap-materiali"><div><span>Glossario</span><strong>Le sottoculture punk</strong><p>Punk, cyberpunk, steampunk, dieselpunk e solarpunk, con i film e i libri da recuperare.</p></div><a href="#glo-punk">Apri il glossario <span aria-hidden="true">↗</span></a></div>
+                <div class="ap-materiali"><div><span>Sigla</span><strong>High tech, low life</strong><p>Dal cyberpunk degli anni Ottanta a Ghost in the Shell e a Cyberpunk: Edgerunners.</p></div><a href="sigla/">Guarda la sigla <span aria-hidden="true">↗</span></a></div>
+
+                <h4 class="ap-titolo" id="lez1-concetti"><span>01 / C</span>Concetti, non tecniche</h4>
+                <p class="ap-testo">Due o tre anni fa la cosa difficile era ottenere un’immagine realistica. L’anno scorso era saper scrivere i prompt e conoscerne i tipi. Oggi produrre un’immagine è sempre più facile. Per questo il corso non insegna tecniche precise su uno strumento, che cambiano di mese in mese, ma concetti e ispirazione: <strong>come si costruisce uno spazio di lavoro in cui l’IA collabora con voi a un progetto</strong>, invece di rispondere ogni volta a una richiesta isolata.</p>
+                <p class="ap-testo ap-sotto"><strong>La regola che uso io:</strong> «Posso delegare a un’IA un lavoro solo se io posso validare quel lavoro.» Non devo fare a mano ogni passaggio, ma devo saper controllare il risultato, trovare gli errori e decidere se va bene per il progetto.</p>
+
+                <h4 class="ap-titolo" id="lez1-etica"><span>01 / D</span>Etica e lavoro: le domande</h4>
+                <p class="ap-testo">Qui restano le domande da cui siamo partiti e due idee mie, da discutere, non da prendere come verità.</p>
+                <div class="ap-schede">
+                  <section><span>Le domande</span><h5>Che cosa ne pensate?</h5><p>Che cosa ne pensate dell’IA? Che cosa cambia, secondo voi, sul piano etico e nel mondo del lavoro?</p></section>
+                  <section><span>La palestra</span><h5>Perché studiare ancora</h5><p>Studiare programmi, tecniche, storia e teoria è come allenare il corpo: si allenano l’occhio e il giudizio. L’armatura può poi fare una parte crescente del lavoro tecnico, ma serve qualcuno che sappia che cosa chiederle e si accorga quando sbaglia.</p></section>
+                  <section><span>Una provocazione</span><h5>Imparare con l’IA</h5><p>Nella mia esperienza, lavorare con l’IA mi fa pensare di più, non di meno, e mi ha fatto imparare cose che non immaginavo. Da qui la domanda: se a un ragazzo si impedisce di usare l’IA, quali occasioni di imparare gli si tolgono?</p></section>
+                </div>
+
+                <h4 class="ap-titolo" id="lez1-sito"><span>01 / E</span>Il sito del corso</h4>
+                <p class="ap-testo">Questo sito l’ho fatto con l’IA. Io decido che cosa deve esserci, come deve essere e che cosa non va; il codice lo scrivono gli assistenti, Claude Code e ChatGPT Codex, partendo dalle mie descrizioni e dalle mie correzioni. È pubblicato gratis con GitHub Pages. È un esempio della regola di prima: il codice non lo scrivo io, ma ogni pagina la guardo e la correggo prima che vada online.</p>
+
+                <h4 class="ap-titolo" id="lez1-llm"><span>01 / F</span>Che cos’è un LLM</h4>
+                <p class="ap-testo">Dentro ChatGPT e Claude lavora un <strong>LLM</strong>, un modello linguistico di grandi dimensioni. È stato addestrato su enormi quantità di testo e ha imparato quali parole tendono a seguirne altre. Quando gli scrivi, non cerca la risposta in un archivio: la costruisce un pezzo alla volta, scegliendo ogni volta una continuazione probabile.</p>
+                <div class="ap-schede">
+                  <section><span>Un pezzo alla volta</span><h5>Parlami di questa stanza</h5><p>Se la frase comincia con «Parlami di questa stanza», una continuazione plausibile è «questa stanza è molto fredda». Ogni parola aggiunta cambia quello che è probabile dopo.</p></section>
+                  <section><span>Il contesto orienta</span><h5>Dal punto di vista architettonico</h5><p>Se aggiungi «dal punto di vista architettonico», le continuazioni probabili cambiano: per esempio «è un open space». Il prompt dà una direzione e restringe le possibilità.</p></section>
+                  <section><span>Attenzione</span><h5>Suona bene non vuol dire vero</h5><p>Una frase plausibile non è un fatto sul progetto. Se non c’è un dato o una fonte che la sostiene, resta un’ipotesi da verificare. E i modelli non lavorano con parole intere ma con token, pezzi di parola: l’esempio è una semplificazione.</p></section>
+                </div>
+
+                <h4 class="ap-titolo" id="lez1-frase"><span>01 / G</span>La frase a gruppi</h4>
+                <p class="ap-testo">Per capirlo senza teoria, abbiamo fatto l’LLM noi. Divisi in gruppi, ognuno dal suo telefono, abbiamo costruito una frase una parola alla volta guardando la stessa foto di una cucina con zona pranzo. Ognuno vedeva le parole già scritte dal suo gruppo. Tre giri, con richieste sempre più precise:</p>
+                <div class="ap-schede">
+                  <section><span>Primo giro</span><h5>Descrivi l’immagine</h5><p>Una richiesta libera: ogni gruppo va dove vuole.</p></section>
+                  <section><span>Secondo giro</span><h5>Da architetti</h5><p>La stessa immagine, guardata da un punto di vista architettonico.</p></section>
+                  <section><span>Terzo giro</span><h5>Una domanda precisa</h5><p>Il rapporto fra cucina e zona pranzo. Il contesto è stretto, come quando un brief preciso guida un LLM.</p></section>
+                </div>
+                <p class="ap-testo ap-sotto">Alla fine l’esercizio mette le frasi dei gruppi una accanto all’altra, giro per giro, da confrontare.</p>
+                <div class="ap-materiali"><div><span>Esperimento</span><strong>La frase a gruppi</strong><p>Si gioca dal telefono, con il QR proiettato in aula.</p></div><a href="#esperimenti">Vai agli esperimenti <span aria-hidden="true">↗</span></a></div>
+
+                <h4 class="ap-titolo" id="lez1-strumenti"><span>01 / H</span>Gli strumenti in Accademia</h4>
+                <p class="ap-testo">In aula avete <strong>ChatGPT Go</strong>, il piano da 8 euro, con un account per postazione condiviso da più persone. Nella scheda Strumenti trovate che cosa permette, che limiti ha e come si colloca rispetto a Claude e agli altri strumenti che incontreremo. Come si usa, e che cosa non scriverci, lo vediamo nella lezione 2.</p>
+                <div class="ap-materiali"><div><span>Strumenti</span><strong>La guida agli strumenti</strong><p>Assistenti, modelli di immagini e piattaforme, con prezzi e piani.</p></div><a href="#strumenti">Apri gli strumenti <span aria-hidden="true">↗</span></a></div>
+
                 <section class="below" id="metodo" aria-labelledby="method-title">
                   <div><span class="kicker">Il metodo</span><h2 id="method-title">Ogni strumento ha bisogno di una competenza.</h2><p>Nel corso, l’IA entra nel processo di progettazione insieme alle domande che permettono di valutarla. L’armatura cresce. Il nucleo anche.</p></div>
                   <div class="principles"><article><b>01</b><div><strong>Produrre</strong><small>Usare gli strumenti per esplorare possibilità, senza confondere velocità e qualità.</small></div></article><article><b>02</b><div><strong>Leggere</strong><small>Riconoscere forme, riferimenti, proporzioni, materiali e scelte che l’immagine nasconde.</small></div></article><article><b>03</b><div><strong>Decidere</strong><small>Delegare solo ciò che sai controllare. Correggere e motivare il risultato.</small></div></article></div>
