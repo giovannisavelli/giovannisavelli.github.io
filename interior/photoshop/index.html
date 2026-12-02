@@ -50,7 +50,7 @@
        "ore": "4 ore",
        "voci": [
         "Ripasso del colore: prepara la consegna",
-        "Scontorno: livelli, pennello e lazo",
+        "Scontorno: livelli, pennello, lazo e selezione automatica",
         "Sedia e mela: due contorni a confronto",
         "Salvataggio: PSD, PSB, TIFF, JPEG e PNG",
         "Una modifica correggibile: i livelli di regolazione",
@@ -292,6 +292,18 @@
             </div>
             <div class="lesson-materials"><div><strong>Il pennello</strong><p>Dipingi con dimensioni e durezze diverse e guarda il bordo: con la stessa durezza, un pennello più grande sfuma su più pixel. In fondo, una sfida: imitare il bordo di una foto.</p></div><a href="esperimenti/pennello.html">Apri l’esperimento →</a></div>
             <div class="lesson-materials"><div><strong>Il lazo</strong><p>Lazo a mano libera e poligonale su una piccola stanza, e i quattro modi per unire le selezioni: nuova, aggiungi, sottrai, interseca. In fondo, tre selezioni da fare.</p></div><a href="esperimenti/lazo.html">Apri l’esperimento →</a></div>
+
+            <h4 class="lesson-section-title" id="lez3-automatica">E la selezione automatica?</h4>
+            <p class="lesson-section-copy">Oggi Photoshop sa scontornare anche da solo: con <strong>Selezione → Soggetto</strong> un’intelligenza artificiale riconosce l’oggetto principale della foto e lo seleziona in pochi secondi. Per molti oggetti funziona bene, ed è giusto usarla. Però è automatica: il bordo lo decide lei, e i suoi errori vanno cercati.</p>
+            <p class="lesson-section-copy">Qui sotto c’è la sedia della prova, scontornata così. Da lontano sembra a posto. Da vicino, però, il bordo è <strong>molto netto</strong>, tagliato come con le forbici, e tutto attorno corre un <strong>bordino chiaro</strong>: è un filo dello sfondo della foto, rimasto attaccato alla sedia.</p>
+            <div class="poster-comparison" aria-label="La sedia scontornata con la selezione automatica">
+                <figure><img src="materiali/scontorno/auto-fondo-colorato.jpg" width="1078" height="1018" style="height:auto" loading="lazy" decoding="async" alt="Lo schienale della sedia di legno scontornato in automatico, su un fondo rosa antico: visto da lontano sembra a posto."><figcaption><span>01 / DA LONTANO</span><strong>Sembra a posto</strong></figcaption></figure>
+                <figure><img src="materiali/scontorno/auto-bordino.jpg" width="660" height="586" style="height:auto" loading="lazy" decoding="async" alt="Un dettaglio della stessa sedia, da vicino su fondo nero: lungo tutti i bordi del legno si vede una sottile linea chiara."><figcaption><span>02 / DA VICINO</span><strong>Il bordino chiaro</strong></figcaption></figure>
+            </div>
+            <div class="poster-comparison" style="grid-template-columns:1fr;max-width:460px" aria-label="Ingrandimento del bordino chiaro">
+                <figure><img src="materiali/scontorno/auto-bordino-zoom.png" width="600" height="525" style="height:auto;image-rendering:pixelated" loading="lazy" decoding="async" alt="Ingrandimento cinque volte del traverso della sedia su fondo nero: sopra e sotto il legno corre una linea grigia chiara."><figcaption><span>03 / INGRANDITO ×5</span><strong>Il filo di sfondo lungo il legno</strong></figcaption></figure>
+            </div>
+            <div class="exercise-result"><p><strong>Con il pennello o il lazo non sarebbe successo</strong>, perché il bordo lo decidiamo noi: possiamo restare un pixel dentro l’oggetto e scegliere quanto farlo morbido. Per questo impariamo prima a scontornare a mano: per sapere dove guardare quando lo fa la macchina, e come correggerla.</p></div>
 
             <h4 class="lesson-section-title">La prova: sedia e mela</h4>
             <p class="lesson-section-copy">Apri entrambi i file e conserva l’immagine originale. Per ogni oggetto crea due livelli trasparenti sopra la foto, da mostrare uno alla volta. Sul primo costruisci la sagoma colorando direttamente con il pennello. Sul secondo traccia il contorno con il lazo e riempi la selezione con il colore di primo piano: <strong>Alt + Backspace</strong> su Windows, <strong>Option + Delete</strong> su Mac. Confronta le quattro prove, senza cercare di perfezionarle tutte. Riempire la sagoma di colore serve a vedere bene il bordo: dove sbordi o lasci un vuoto, salta subito all’occhio. È lo stesso bordo che un domani diventerà una maschera.</p>
