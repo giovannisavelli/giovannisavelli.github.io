@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0d">
   <title>Laboratorio del colore · AANT</title>
-  <meta name="description" content="Esperimenti su luce RGB, inchiostri CMYK, profili colore e consegna dei file. Corso Photoshop Interior, lezione 2.">
+  <meta name="description" content="Esperimenti su luce RGB, inchiostri CMYK, profili colore e copie da consegnare. Corso Photoshop Interior, lezione 2.">
   <style>
     @font-face{font-family:Geist;src:url('../../../app/varianza/fonts/geist-sans-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
     @font-face{font-family:Geist;src:url('../../../app/varianza/fonts/geist-sans-latin-600-normal.woff2') format('woff2');font-weight:600;font-display:swap}
@@ -367,7 +367,6 @@
         <li><a href="#campione"><span class="n">02</span><span><strong>Il campione del cliente</strong><small>Rifai un colore con luce e inchiostri</small></span><span class="tag classe">In aula</span></a></li>
         <li><a href="#profili"><span class="n">03</span><span><strong>Converti, quasi sempre</strong><small>Profili e la domanda di Photoshop</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
         <li><a href="#foto-spenta"><span class="n">04</span><span><strong>La foto spenta</strong><small>Tre copie esportate: quale consegni?</small></span><span class="tag classe">A coppie</span></a></li>
-        <li><a href="#prova"><span class="n">05</span><span><strong>Prepara la consegna</strong><small>Tre situazioni, scegli il file</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
       </ol>
     </section>
 
@@ -622,22 +621,6 @@
         </ol>
         <p style="margin-top:18px"><a class="download" href="img/manifesti-srgb.jpg" download>↓ Scarica la foto in sRGB (390 KB)</a></p>
         <p class="thought"><strong>La regola.</strong> Si lavora nel file con i livelli, nello spazio di lavoro (Adobe RGB). Se la copia finale va dove il profilo può perdersi, cioè siti, social e app di messaggi, la si consegna convertita in sRGB.</p>
-      </div>
-    </section>
-
-    <!-- 05 · QUIZ -->
-    <section class="sec" id="prova" aria-labelledby="quiz-t">
-      <div class="sec-head">
-        <div><p class="label">05 / Prova tu</p><h2 id="quiz-t">Prepara la consegna<span>.</span></h2></div>
-        <p>Tre situazioni brevi. Scegli come prepareresti il file, poi leggi il motivo. Non ci sono voti.</p>
-      </div>
-      <div class="quiz">
-        <span class="quiz-progress" id="quiz-progress"></span>
-        <h3 class="quiz-question" id="quiz-question"></h3>
-        <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
-        <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
-        <button class="btn primary quiz-next" id="quiz-next" type="button" hidden>Situazione successiva →</button>
-        <button class="btn primary quiz-next" id="quiz-restart" type="button" hidden>↺ Ricomincia</button>
       </div>
     </section>
 
@@ -979,62 +962,10 @@
     figure.forEach((f, i) => f.classList.toggle('is-on', i === n));
   }));
 
-  /* ---------- 05 · quiz ---------- */
-  const casi = [
-    { q: 'Il render di una cucina va nel tuo portfolio online. Quale copia prepari?',
-      o: ['JPEG convertito in sRGB', 'JPEG in ProPhoto RGB senza profilo incorporato', 'TIFF convertito in un CMYK qualsiasi'], a: 0,
-      why: 'Per il web si converte in sRGB: è il profilo che tutti gli schermi leggono. Il file di lavoro con i livelli lo tieni a parte.' },
-    { q: 'Apri la foto di un divano mandata dal produttore: è in sRGB e il tuo progetto è in Adobe RGB. Photoshop ti chiede cosa fare.',
-      o: ['Converto nello spazio di lavoro', 'Lascio il profilo sRGB del file', 'Ignoro il profilo'], a: 0,
-      why: 'Convertire mantiene l’aspetto della foto e la porta nello stesso spazio del resto del progetto. Lasciare il profilo del file non rovina i colori, ma la foto resta in uno spazio diverso dagli altri file del progetto. Ignorare il profilo la fa vedere troppo satura.' },
-    { q: 'Una tipografia stamperà il pannello del tuo progetto, ma non ti ha detto niente sul colore. Che cosa fai?',
-      o: ['Converto subito in un CMYK qualsiasi', 'Chiedo alla tipografia formato e profilo', 'Assegno sRGB e consegno'], a: 1,
-      why: 'La stampa dipende da macchina, inchiostri e carta. Si chiede alla tipografia il profilo giusto e si converte solo la copia da mandare.' }
-  ];
-  let cur = 0, esiti = [];
-  function quiz() {
-    if (cur === 0) esiti = [];
-    $('quiz-options').hidden = false;
-    $('quiz-question').hidden = false;
-    const it = casi[cur];
-    $('quiz-progress').textContent = 'Situazione ' + (cur + 1) + ' di ' + casi.length;
-    $('quiz-question').textContent = it.q;
-    $('quiz-feedback').textContent = '';
-    $('quiz-options').replaceChildren();
-    $('quiz-next').hidden = true;
-    it.o.forEach((t, i) => {
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = t;
-      b.addEventListener('click', () => {
-        [...$('quiz-options').children].forEach((x, n) => { x.disabled = true; if (n === it.a) x.classList.add('is-correct'); else if (n === i) x.classList.add('is-wrong'); });
-        esiti[cur] = i === it.a;
-        $('quiz-feedback').innerHTML = (i === it.a ? '<strong class="ok">✓ Giusto.</strong> ' : '<strong class="no">✕ Sbagliato.</strong> La risposta giusta è quella evidenziata. ') + it.why;
-        $('quiz-next').hidden = false;
-        $('quiz-next').textContent = cur === casi.length - 1 ? 'Vedi il risultato →' : 'Situazione successiva →';
-      });
-      $('quiz-options').append(b);
-    });
-  }
-  function risultato() {
-    const giuste = esiti.filter(Boolean).length;
-    $('quiz-progress').textContent = 'Risultato';
-    $('quiz-question').hidden = true;
-    $('quiz-options').hidden = true;
-    $('quiz-feedback').innerHTML = '<span class="quiz-punti">' + giuste + ' su ' + casi.length + '</span>' +
-      '<ul class="quiz-riepilogo">' + casi.map((c, n) => '<li class="' + (esiti[n] ? 'ok' : 'no') + '"><b>' + (esiti[n] ? '✓' : '✕') + '</b> ' + c.q + '</li>').join('') + '</ul>';
-    $('quiz-next').hidden = true;
-    $('quiz-restart').hidden = false;
-    $('quiz-restart').focus();
-  }
-  $('quiz-next').addEventListener('click', () => {
-    if (cur === casi.length - 1) { risultato(); return; }
-    cur++; quiz(); $('quiz-options').firstChild.focus();
-  });
-  $('quiz-restart').addEventListener('click', () => { cur = 0; $('quiz-restart').hidden = true; quiz(); $('quiz-options').firstChild.focus(); });
-
   /* ---------- avvio ---------- */
   function scene() { disegnaRGB(); disegnaCMYK(); }
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(scene, 120); });
-  scene(); aggiornaGioco(); aggiornaProfili(); aggiornaSimulazione(); aggiornaDialogo(); quiz();
+  scene(); aggiornaGioco(); aggiornaProfili(); aggiornaSimulazione(); aggiornaDialogo();
 })();
 </script>
 </body>
