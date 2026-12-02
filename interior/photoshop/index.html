@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/studio.css?v=riordino-20261109">
     <link rel="stylesheet" href="../../assets/agenda.css?v=20261029d">
-    <link rel="stylesheet" href="photoshop.css?v=esempio-20261126">
+    <link rel="stylesheet" href="photoshop.css?v=primadopo-20261202">
     <script src="../../assets/schede.js?v=ritorno-20261130c"></script>
     <script src="../../assets/fx/effetti.js?v=lettura-20261110b" defer></script>
     <script>
@@ -409,6 +409,19 @@
             <div class="lesson-materials"><div><strong>Il JPEG si consuma</strong><p>Quanto si può comprimere un JPEG, perché perde qualità a ogni salvataggio e che fine fa la trasparenza.</p></div><a href="esperimenti/salvataggio.html">Apri l’esperimento →</a></div>
             <h4 class="lesson-section-title" id="lez3-maschera-luce">Bonus track: la maschera di luce</h4>
             <p class="lesson-section-copy">Una maschera che divide la foto in due: <strong>le zone di luce</strong> da una parte, <strong>le zone d’ombra</strong> dall’altra. Si costruisce una volta sola, si salva, e poi si può riprendere ogni volta che serve per far lavorare una regolazione solo sulle luci o solo sulle ombre. Serve a parecchie cose; qui la usiamo sul soggiorno dell’esercizio.</p>
+            <p class="lesson-section-copy">Prima un lavoro vero. Qui sotto c’è un mio render, prima e dopo la postproduzione: la luce sul divano l’ho costruita proprio con la maschera di luce, schiarendo solo le zone già illuminate e scurendo solo quelle in ombra. Trascina la linea per confrontarli.</p>
+            <figure class="prima-dopo-box">
+                <div class="prima-dopo">
+                    <img src="materiali/maschera-luce/render-prima.jpg" width="2000" height="1177" loading="lazy" decoding="async" alt="Render di un soggiorno con pareti di cemento scuro, tre finestre alte, divano verde salvia in pelle, tavolini e lampada da terra nera: la luce sul divano è uniforme e piatta.">
+                    <img class="pd-dopo" src="materiali/maschera-luce/render-dopo.jpg" width="2000" height="1177" loading="lazy" decoding="async" alt="Lo stesso render dopo la postproduzione: sul divano le luci sono più chiare e le ombre più profonde, la pelle ha più volume e riflessi.">
+                    <input type="range" min="0" max="100" value="50" aria-label="Sposta la linea per confrontare il render prima e dopo" oninput="this.parentNode.style.setProperty('--pos',this.value+'%')">
+                    <span class="pd-linea" aria-hidden="true"></span>
+                    <span class="pd-et pd-et--prima" aria-hidden="true">PRIMA</span>
+                    <span class="pd-et pd-et--dopo" aria-hidden="true">DOPO</span>
+                </div>
+                <figcaption><span>IL RENDER, PRIMA E DOPO</span><strong>La luce sul divano, con la maschera di luce</strong></figcaption>
+            </figure>
+            <div class="lesson-materials"><div><strong>Il file con i livelli</strong><p>Il mio file di lavoro, sul Drive dell’Accademia: aprilo in Photoshop e guarda come sono fatte le maschere e le regolazioni. È pesante, circa 100 MB.</p></div><a href="https://drive.google.com/file/d/1-7Fj5do7sRD1OVHL8VUJ-PYeVVwBUlgy/view?usp=sharing" target="_blank" rel="noopener noreferrer">Apri il file su Drive ↗</a></div>
             <div class="lesson-route" aria-label="I passaggi della maschera di luce">
                 <section><span>01 / COSTRUISCILA</span><h4>Dal bianco e nero</h4><p>Trasformiamo la foto in bianco e nero con una regolazione <strong>Bianco e nero</strong>. Sopra aggiungiamo dei <strong>Valori tonali</strong> e muoviamo il cursore del nero e quello del bianco finché diventa bianco tutto quello che vogliamo selezionare: le zone di luce. Poi in <strong>Canali</strong> facciamo <strong>Ctrl + clic</strong> (Cmd su Mac) su uno dei canali, uno qualsiasi: si selezionano i pixel bianchi e, in parte, quelli grigi, ma non i neri. Con la selezione attiva <b>spegniamo il Bianco e nero e i Valori tonali</b>: hanno finito il loro lavoro, e se restano accesi lavoriamo su una foto tutta contrastata.</p></section>
                 <section><span>02 / SALVALA</span><h4>Luce e Ombra</h4><p>Con la selezione ancora attiva creiamo una <strong>Curva</strong>. Non la usiamo per regolare niente e non la tocchiamo: ci serve solo perché nasce con la selezione già dentro la sua maschera, e così la selezione resta salvata, da richiamare quando ci serve. Chiamiamo il livello <strong>Luce</strong>. Poi lo duplichiamo, selezioniamo la maschera della copia, la invertiamo con <strong>Ctrl + I</strong> e chiamiamo il livello <strong>Ombra</strong>. Adesso le due selezioni sono sempre lì: <strong>Ctrl + clic</strong> sulla maschera di Luce o di Ombra, e la selezione torna.</p></section>
