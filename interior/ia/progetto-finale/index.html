@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progetto finale · Intelligenza Artificiale | AANT</title>
+  <meta name="description" content="Il progetto di fine anno del corso di Intelligenza Artificiale: uno spazio dell'Accademia, progettato prima e visualizzato poi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="progetto.css?v=20261205d">
+  <script src="progetto.js?v=20261205c" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f2e9536a-0fe6-48be-82e0-97fccdf87046" data-domains="giovannisavelli.github.io"></script></head>
+<body>
+  <header class="barra">
+    <a class="marchio" href="../../../" aria-label="Giovanni Savelli · tutti i corsi"><span>GS</span>Giovanni Savelli</a>
+    <nav class="indice" aria-label="Parti della pagina">
+      <a href="#tema">Tema</a><a href="#catena">Requisiti</a><a href="#metodo">Metodo</a><a href="#complemento">Complemento</a><a href="#corsi">Corsi</a><a href="#strumenti">Strumenti</a><a href="#consegna">Consegna</a>
+    </nav>
+    <a class="torna" href="../#lezioni"><span class="lungo">← Corso di Intelligenza Artificiale</span><span class="corto">← Corso IA</span></a>
+  </header>
+
+  <main>
+    <!-- APERTURA -->
+    <section class="apertura">
+      <div class="ap-testo">
+        <p class="occhiello">Progetto finale · Interior Design · 2026/27</p>
+        <h1>Prima il progetto.<br><em>Poi l'immagine.</em></h1>
+        <p class="lead">Scegliete in gruppo un posto dell'Accademia che vorreste diverso, e riprogettatelo. L'IA può aiutarvi, non decide al posto vostro.</p>
+        <dl class="dati">
+          <div><dt>Gruppo</dt><dd>3 o 4 persone</dd></div>
+          <div><dt>Voto</dt><dd>uno, di gruppo</dd></div>
+          <div><dt>Consegna</dt><dd>due PDF</dd></div>
+        </dl>
+      </div>
+      <figure class="ap-foto" aria-label="Lavori degli studenti dell'anno scorso">
+        <div class="pila">
+          <img src="../lavori-studenti/garden-of-peace/img/finale-relax.jpg" alt="Garden of Peace: la zona relax blu" class="su">
+          <img src="../lavori-studenti/corner-coffee/img/finale-tavoli.jpg" alt="Corner Coffee: l'angolo caffè accessibile">
+          <img src="../lavori-studenti/scale-in-cortile/img/risultato-cortile.jpg" alt="Le scale in cortile: il cortile ripensato">
+          <img src="../lavori-studenti/codex-hub/img/relax-finale.jpg" alt="Codex Hub: la zona relax">
+          <img src="../lavori-studenti/aant-library/img/render-1.jpg" alt="AANT Library: la biblioteca ripensata">
+        </div>
+        <figcaption><span id="pila-nome">Garden of Peace</span> · lavori degli studenti 2025/26</figcaption>
+      </figure>
+    </section>
+
+    <!-- PERCHE -->
+    <section class="manifesto">
+      <p>Un'immagine bella si genera in dieci secondi. <strong>Un progetto no.</strong> Conta il ragionamento che c'è dietro: chi userà lo spazio, perché esiste, perché ogni materiale è quello e non un altro. Le foto e le misure del posto servono da subito. Le immagini generate arrivano alla fine, per mostrarlo.</p>
+    </section>
+
+    <section class="liberi">
+      <div class="lib-grande"><p>L'IA non è obbligatoria.<br><em>Ma vi toglie ore.</em></p></div>
+      <div class="lib-testo">
+        <p>Nessuna parte del progetto va fatta per forza con l'IA: siete liberi di usare qualunque strumento, matita, AutoCAD, Rhino, Photoshop. Il senso di questo corso è un altro: <strong>capire dove l'IA vi fa risparmiare tempo</strong>, e dove invece conviene fare da soli.</p>
+        <p>Quello che trovate in questa pagina sono <strong>ipotesi di lavoro, non obblighi</strong>. Gli obblighi sono solo le consegne, in fondo.</p>
+      </div>
+    </section>
+
+    <!-- TEMA -->
+    <section class="tema" id="tema">
+      <div class="tema-testa">
+        <h2>Uno spazio<br>dell'Accademia.</h2>
+        <p>Un posto vero dell'Accademia che, per qualche motivo, vorreste fatto o organizzato in un altro modo: una stanza, un angolo, un corridoio. Non l'Accademia intera. Con una funzione chiara e un pubblico preciso.</p>
+        <p>Tenete conto dei vincoli veri del posto: uscite, accessibilità, impianti, luce. Il budget no.</p>
+        <p class="qualita-titolo">Com'è un buon spazio</p>
+        <ul class="qualita">
+          <li><b>Semplice</b>poche cose, scelte bene</li>
+          <li><b>Leggibile</b>si capisce a cosa serve</li>
+          <li><b>Gestibile</b>si pulisce, si sistema, si usa ogni giorno</li>
+          <li><b>Coerente</b>nasce da come si vive in Accademia</li>
+        </ul>
+      </div>
+      <div class="direzioni">
+        <p class="nota-piccola">Qualche spunto per cominciare. Potete partire da uno di questi o da un'idea vostra, e più gruppi possono scegliere lo stesso. Toccatene uno: ecco la prima domanda da farvi.</p>
+        <div class="dir-griglia" role="list">
+          <button role="listitem" data-q="Chi ci legge, e per quanto tempo? Che luce serve alle pagine?">Angolo lettura</button>
+          <button role="listitem" data-q="Quante persone ci passano insieme, e in quanti minuti? Dove si appoggia la tazza?">Pausa caffè</button>
+          <button role="listitem" data-q="Si studia da soli o in coppia? Dove va il portatile, dove la tavola grande?">Postazione studio</button>
+          <button role="listitem" data-q="Da cosa ci si riposa, in un'Accademia? Rumore, schermi, persone?">Micro-spazio relax</button>
+          <button role="listitem" data-q="Chi aspetta, e che cosa? Un colloquio, una lezione, la segreteria?">Waiting area</button>
+          <button role="listitem" data-q="Cosa si fotografa? Modellini, tavole, persone? Che fondale, che luce?">Set fotografico</button>
+          <button role="listitem" data-q="Come si isola il suono senza chiudere una persona in una scatola?">Cabina audio</button>
+          <button role="listitem" data-q="Cosa si espone, e ogni quanto cambia? Chi lo allestisce?">Corner espositivo sostenibile</button>
+          <button role="listitem" data-q="Come si monta e si smonta? Chi lo sposta, e dove va dopo?">Spazio pop-up</button>
+          <button role="listitem" data-q="Quale posto dell'Accademia vorreste diverso, e perché? Partite da lì.">Un'idea vostra</button>
+        </div>
+        <p class="dir-domanda" aria-live="polite"><span>Toccate uno spunto.</span></p>
+      </div>
+    </section>
+
+    <!-- CATENA DEI REQUISITI -->
+    <section class="catena" id="catena">
+      <h2>Otto scelte, <em>legate tra loro.</em></h2>
+      <p class="sotto">Sono le cose che il progetto deve avere, e ognuna deve spiegare la successiva. Il metodo, più sotto, è solo un ordine possibile per lavorarci. Toccate un anello.</p>
+      <ol class="anelli">
+        <li><button data-d="Cosa succede qui dentro? Si deve capire a colpo d'occhio." data-m="Lo spazio è bello, ma nessuno sa a cosa serve.">Funzione</button></li>
+        <li><button data-d="Per chi? Persone vere, con bisogni veri: quanti anni, quanto tempo restano, cosa portano con sé." data-m="Progettate per «tutti», cioè per nessuno.">Pubblico</button></li>
+        <li><button data-d="L'idea guida che tiene insieme tutto. Una frase che spiega le scelte, non che le descrive." data-m="Resta «moderno e accogliente»: vale per qualunque stanza.">Concept</button></li>
+        <li><button data-d="Forme, luce, atmosfera, dettagli. Devono nascere dal concept." data-m="Lo stile lo decide l'IA, e cambia a ogni immagine.">Stile visivo</button></li>
+        <li><button data-d="Colori scelti per l'atmosfera e per la funzione." data-m="I colori sono quelli «di moda», non quelli che servono.">Palette</button></li>
+        <li><button data-d="Comfort, resistenza, manutenzione, costo, acustica, sostenibilità. «È bello» non basta." data-m="Il velluto chiaro finisce nel corner caffè.">Materiali</button></li>
+        <li><button data-d="Ingresso, sedute, percorso, punti focali. Anche due metri quadri hanno una logica." data-m="Gli arredi sono sparsi dove l'immagine li ha messi.">Spazio</button></li>
+        <li><button data-d="Un oggetto progettato da voi, per quello spazio. Più sotto c'è la sua parte." data-m="Il progetto resta un arredamento, non un progetto.">Complemento originale</button></li>
+      </ol>
+      <div class="anello-scheda" aria-live="polite">
+        <p class="as-nome">Funzione</p>
+        <p class="as-dice">Cosa succede qui dentro? Si deve capire a colpo d'occhio.</p>
+        <p class="as-manca"><b>Se manca:</b> <span>Lo spazio è bello, ma nessuno sa a cosa serve.</span></p>
+      </div>
+      <p class="prova-regola">La prova: <strong>se una scelta non sapete spiegarla, non è ancora solida.</strong></p>
+    </section>
+
+    <!-- METODO -->
+    <section class="metodo" id="metodo">
+      <div class="metodo-testa">
+        <h2>Il metodo, <em>in ordine.</em></h2>
+        <p>Un ordine possibile, non obbligatorio. Per ogni passo: la domanda da farvi e, se vi serve, come può aiutarvi l'IA.</p>
+      </div>
+      <ol class="passi">
+        <li>
+          <h3>Il brief</h3>
+          <p>Cosa progettate, per chi, dove, perché, con quali vincoli e quale atmosfera.</p>
+          <p class="domanda">Perché questo spazio dovrebbe esistere in un'Accademia?</p>
+          <p class="ia"><b>IA</b> Chiedetele di farvi domande, non di darvi risposte.</p>
+        </li>
+        <li>
+          <h3>Il concept</h3>
+          <p>Lega funzione, esperienza, atmosfera, identità, pubblico e contesto.</p>
+          <p class="domanda">La frase del concept spiega le scelte, o le descrive soltanto?</p>
+          <p class="ia"><b>IA</b> Datele tre concept diversi e chiedetele di criticarli.</p>
+        </li>
+        <li>
+          <h3>Ricerca e moodboard</h3>
+          <p>Atmosfera, materiali, colori, forme, luce, riferimenti. Per decidere, non per riempire una tavola.</p>
+          <p class="domanda">Ogni immagine della moodboard serve a prendere una decisione?</p>
+          <p class="ia"><b>IA</b> Chiedetele cosa hanno in comune i riferimenti che avete scelto.</p>
+        </li>
+        <li>
+          <h3>Lo spazio</h3>
+          <p>Foto e misure vere del posto, poi la pianta: ingresso, sedute, percorso, punti focali, posto del complemento.</p>
+          <p class="domanda">Dove entra una persona, e cosa vede per prima?</p>
+          <p class="ia"><b>IA</b> Fatele controllare la pianta, ma le misure le prendete voi.</p>
+        </li>
+        <li>
+          <h3>Palette e materiali</h3>
+          <p>Ogni scelta con il suo perché: comfort, resistenza, manutenzione, costo, acustica.</p>
+          <p class="domanda">Questo materiale regge l'uso che ne farà il vostro pubblico?</p>
+          <p class="ia"><b>IA</b> Chiedetele i difetti di un materiale, non solo i pregi.</p>
+        </li>
+        <li>
+          <h3>Il complemento</h3>
+          <p>Disegnato come preferite (a mano, AutoCAD, Rhino), con misure, materiali e il suo posto nello spazio.</p>
+          <p class="domanda">Senza questo oggetto, il progetto perderebbe qualcosa?</p>
+          <p class="ia"><b>IA</b> Usatela per le varianti, poi scegliete voi.</p>
+        </li>
+        <li>
+          <h3>Le immagini</h3>
+          <p>Le immagini del progetto finito arrivano qui, quando il progetto esiste già. Prima potete usarle per provare idee e per la moodboard.</p>
+          <p class="domanda">L'immagine rispetta pianta, misure e materiali che avete deciso?</p>
+          <p class="ia"><b>IA</b> Correggete e rigenerate quando serve. Non rifate le immagini già riuscite.</p>
+        </li>
+      </ol>
+          <div class="diario-sempre">
+          <h3>Il diario, dall'inizio alla fine</h3>
+          <p>Prendete nota mentre lavorate, non alla fine: cosa avete chiesto, cosa è uscito, cosa avete corretto e perché. Dove, decidete voi: un documento, la chat, anche un foglio di carta.</p>
+          <p class="domanda">Fra un mese, sapreste rifare la stessa strada?</p>
+          <p class="ia"><b>IA</b> A fine giornata potete chiederle un riassunto di cosa avete deciso.</p>
+        </div>
+    </section>
+
+    <!-- COMPLEMENTO -->
+    <section class="complemento" id="complemento">
+      <figure class="comp-foto">
+        <img src="../lavori-studenti/codex-hub/img/arch-locker.jpg" alt="La parete di locker a scomparti progettata dal gruppo Codex Hub">
+        <figcaption>La parete di locker a scomparti del gruppo Codex Hub, 2025/26.</figcaption>
+      </figure>
+      <div class="comp-testo">
+        <h2>Il complemento originale.</h2>
+        <p>È il punto in cui dimostrate di aver <strong>progettato</strong>, non solo arredato. Un oggetto pensato per quello spazio, non scelto da un catalogo.</p>
+        <p class="nota-piccola">Può essere</p>
+        <ul class="tag">
+          <li>seduta</li><li>lampada</li><li>tavolino</li><li>mensola</li><li>pannello divisorio</li><li>espositore</li><li>contenitore</li><li>supporto per materiali</li><li>elemento acustico</li><li>bancone</li><li>struttura modulare</li><li>oggetto funzionale</li>
+        </ul>
+        <p class="nota-piccola">Dovete saper dire</p>
+        <ol class="sei">
+          <li><b>Cos'è.</b> In una frase.</li>
+          <li><b>A cosa serve.</b> La funzione principale.</li>
+          <li><b>Dove sta.</b> Il suo posto nello spazio.</li>
+          <li><b>Di cosa è fatto.</b> E perché.</li>
+          <li><b>Perché è coerente.</b> Il legame con il concept.</li>
+          <li><b>Cosa aggiunge.</b> All'esperienza dello spazio.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ALTRI CORSI -->
+    <section class="corsi" id="corsi">
+      <div class="corsi-testo">
+        <h2>Quello che sapete <em>già.</em></h2>
+        <p>Questo corso raccoglie gli altri. Nel progetto userete cose imparate altrove: in progettazione, in light design, in Rhino, in rendering. Quando una parte nasce da un altro corso, ditelo: «la luce l'abbiamo pensata come in light design».</p>
+        <p class="nota-piccola">Non è un obbligo, è un modo di mostrare il percorso.</p>
+      </div>
+      <ul class="corsi-nomi">
+        <li>Rendering</li><li>Modellazione 3D · Rhino</li><li>Retail</li><li>Visual merchandising</li><li>Furniture</li><li>Land design</li><li>Light design</li><li>Design management</li><li>Arti visive contemporanee</li><li>Portfolio</li>
+      </ul>
+    </section>
+
+    <!-- STRUMENTI -->
+    <section class="strumenti" id="strumenti">
+      <h2>Ogni strumento <em>ha un ruolo.</em></h2>
+      <p class="sotto">Di base si può fare tutto con ChatGPT. Ma siete liberi: usate qualunque strumento vi serva, con o senza IA. Quelli che vediamo a lezione sono nella scheda <a href="../#strumenti">Strumenti</a> del corso.</p>
+      <div class="ruoli">
+        <article>
+          <h3>Ragionare</h3>
+          <p>ChatGPT, Claude</p>
+          <p class="r-cosa">Brief, concept, critiche, sintesi. Il compagno di progetto che fa domande.</p>
+        </article>
+        <article>
+          <h3>Ricordare</h3>
+          <p>Un documento, un Progetto di ChatGPT o Claude, un quaderno</p>
+          <p class="r-cosa">Brief, regole e decisioni in un posto solo, così non ripartite ogni volta da zero.</p>
+        </article>
+        <article>
+          <h3>Disegnare</h3>
+          <p>A mano, AutoCAD, Rhino</p>
+          <p class="r-cosa">Pianta, misure, complemento. Con quello che sapete usare meglio.</p>
+        </article>
+        <article>
+          <h3>Visualizzare</h3>
+          <p>I modelli di immagini</p>
+          <p class="r-cosa">Dentro ChatGPT, oppure qualunque altro: Gemini, Higgsfield, quello che preferite. Come si usano, lo vediamo a lezione.</p>
+        </article>
+        <article>
+          <h3>Correggere</h3>
+          <p>Photoshop</p>
+          <p class="r-cosa">Ritocchi mirati e Riempimento generativo, dove l'immagine sbaglia solo un punto.</p>
+        </article>
+        <article>
+          <h3>Impaginare</h3>
+          <p>Canva, PowerPoint, Google Slides</p>
+          <p class="r-cosa">L'IA può proporre una scaletta. La verifica e l'impaginazione finale sono vostre.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- LAVORI DELL'ANNO SCORSO -->
+    <section class="scorso" id="scorso">
+      <div class="scorso-testa">
+        <h2>Come hanno ragionato <em>l'anno scorso.</em></h2>
+        <p>Cinque gruppi, cinque strade diverse per tenere l'IA dentro il progetto. Sono esempi da leggere, non metodi da seguire: potete inventarne uno vostro. Non «si fa così»: <strong>si ragiona così.</strong></p>
+      </div>
+      <div class="bento">
+        <a class="b b-grande" href="../lavori-studenti/garden-of-peace/"><img src="../lavori-studenti/garden-of-peace/img/colori-1.jpg" alt="" loading="lazy"><span><b>La stanza a colori</b>Ogni parte della stanza una tinta piatta, poi colore uguale materiale.<i>Garden of Peace</i></span></a>
+        <a class="b" href="../lavori-studenti/corner-coffee/"><img src="../lavori-studenti/corner-coffee/img/svuotata.jpg" alt="" loading="lazy"><span><b>La foto svuotata</b>Prima si toglie tutto, poi si arreda.<i>Corner Coffee</i></span></a>
+        <a class="b" href="../lavori-studenti/scale-in-cortile/"><img src="../lavori-studenti/scale-in-cortile/img/w-blockout.jpg" alt="" loading="lazy"><span><b>Il clone digitale</b>Pelle e scheletro della foto, poi il progetto sopra.<i>Le scale in cortile</i></span></a>
+        <a class="b" href="../lavori-studenti/codex-hub/"><img src="../lavori-studenti/codex-hub/img/rec-blockout.jpg" alt="" loading="lazy"><span><b>Prima descrivi</b>Un volume semplice e una descrizione, poi l'immagine.<i>Codex Hub</i></span></a>
+        <a class="b b-largo" href="../lavori-studenti/aant-library/"><img src="../lavori-studenti/aant-library/img/render-pianta.jpg" alt="" loading="lazy"><span><b>Prima il gruppo, poi l'IA</b>Osservazione e pianta fatte a mano, l'IA arriva dopo.<i>AANT Library</i></span></a>
+      </div>
+    </section>
+
+    <!-- IMMAGINI -->
+    <section class="tre">
+      <h2>Almeno tre immagini.</h2>
+      <div class="tre-griglia">
+        <figure><img src="../lavori-studenti/garden-of-peace/img/finale-relax-break.jpg" alt="" loading="lazy"><figcaption><b>1</b> La vista generale dello spazio.</figcaption></figure>
+        <figure><img src="../lavori-studenti/garden-of-peace/img/mobile.jpg" alt="" loading="lazy"><figcaption><b>2</b> Il dettaglio del complemento originale.</figcaption></figure>
+        <figure><img src="../lavori-studenti/garden-of-peace/img/finale-banco.jpg" alt="" loading="lazy"><figcaption><b>3</b> Una seconda vista, i materiali o l'atmosfera.</figcaption></figure>
+      </div>
+      <p class="nota-piccola">Esempi dal progetto Garden of Peace, 2025/26.</p>
+    </section>
+
+    <!-- CONSEGNA -->
+    <section class="consegna" id="consegna">
+      <h2>Due PDF. <em>Un voto.</em></h2>
+      <p class="sotto">Queste sono le uniche cose obbligatorie. Il progetto e il processo si leggono separati, ma il voto è uno solo.</p>
+      <div class="pdf-due">
+        <div class="pdf" data-chiave="pf-pdf1">
+          <p class="pdf-num">PDF 1</p>
+          <h3>Il progetto</h3>
+          <p class="pdf-cosa">Mostra lo spazio finito e il perché di ogni scelta.</p>
+          <ul class="spunte">
+            <li><label><input type="checkbox">Titolo del progetto</label></li>
+            <li><label><input type="checkbox">Brief</label></li>
+            <li><label><input type="checkbox">Pubblico</label></li>
+            <li><label><input type="checkbox">Concept</label></li>
+            <li><label><input type="checkbox">Moodboard</label></li>
+            <li><label><input type="checkbox">Pianta e organizzazione dello spazio</label></li>
+            <li><label><input type="checkbox">Palette e materiali</label></li>
+            <li><label><input type="checkbox">Complemento originale</label></li>
+            <li><label><input type="checkbox">Immagini (almeno tre)</label></li>
+            <li><label><input type="checkbox">Soluzione finale</label></li>
+            <li><label><input type="checkbox">Il perché delle scelte</label></li>
+          </ul>
+          <p class="conta"><span>0</span> di 11</p>
+        </div>
+        <div class="pdf" data-chiave="pf-pdf2">
+          <p class="pdf-num">PDF 2</p>
+          <h3>Il diario del processo</h3>
+          <p class="pdf-cosa">Racconta come ci siete arrivati, errori compresi.</p>
+          <ul class="spunte">
+            <li><label><input type="checkbox">Strumenti usati</label></li>
+            <li><label><input type="checkbox">Perché proprio quelli</label></li>
+            <li><label><input type="checkbox">Cosa avete fatto con ognuno</label></li>
+            <li><label><input type="checkbox">I prompt principali</label></li>
+            <li><label><input type="checkbox">Le immagini generate</label></li>
+            <li><label><input type="checkbox">Errori e risultati non riusciti</label></li>
+            <li><label><input type="checkbox">Le correzioni</label></li>
+            <li><label><input type="checkbox">Le decisioni del gruppo</label></li>
+            <li><label><input type="checkbox">I limiti dell'IA che avete incontrato</label></li>
+          </ul>
+          <p class="conta"><span>0</span> di 9</p>
+        </div>
+      </div>
+      <p class="nota-piccola errori">Gli errori dell'IA non tolgono punti: <strong>raccontati bene, sono la parte più interessante del diario.</strong></p>
+    </section>
+
+    <!-- VALUTAZIONE -->
+    <section class="valuta" id="valutazione">
+      <h2>Come si valuta.</h2>
+      <p class="sotto">Non conta l'immagine più bella. Conta il processo più coerente, leggibile e motivato.</p>
+      <ol class="criteri">
+        <li>Chiarezza del brief</li>
+        <li>Coerenza del concept</li>
+        <li>Qualità della ricerca</li>
+        <li>Logica dello spazio</li>
+        <li>Coerenza tra funzione, pubblico, materiali e colori</li>
+        <li>Originalità del complemento</li>
+        <li>Uso critico dell'IA</li>
+        <li>Qualità del diario</li>
+        <li>Capacità di motivare le scelte</li>
+      </ol>
+    </section>
+
+    <section class="chiusa">
+      <p>Il risultato finale è<br><strong>il progetto + il processo.</strong></p>
+      <a class="torna-fondo" href="../#lezioni">← Torna al corso</a>
+    </section>
+  </main>
+
+  <footer class="piede">Prof. Giovanni Savelli · Intelligenza Artificiale · AANT</footer>
+</body>
+</html>

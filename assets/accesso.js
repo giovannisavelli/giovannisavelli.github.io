@@ -117,6 +117,8 @@
         .docente .dc-link { display: block; box-sizing: border-box; width: 100%; min-height: 44px; margin: 0 0 8px; padding: 0 14px; border: 1px solid rgba(220,230,224,.28);
           border-radius: 12px; background: rgba(255,255,255,.04); color: #edf1ed; font: 400 13px Geist, Arial, sans-serif; }
         .docente .dc-link:focus-visible { outline: 2px solid #77e7b7; outline-offset: 2px; }
+        .docente .dc-prova { display: flex; align-items: center; margin: 0 0 18px; color: #edf1ed; text-decoration: none; font: 500 14px Geist, Arial, sans-serif; }
+        .docente .dc-prova:hover { border-color: #77e7b7; }
         .docente .dc-errore { margin-top: 8px; color: #ff9b8a; }
         .docente .dc-nota { margin: 14px 0 0; font-size: 12.5px; line-height: 1.5; color: #9fb0a7; }
       `;
@@ -149,6 +151,8 @@
             <div class="dc-azioni"><button type="button" data-fai="salva">Ricorda il link su questo dispositivo</button></div>
             <p class="dc-nota dc-errore" hidden>Non è il link docente della frase a gruppi.</p>
           </div>`}
+          <strong class="dc-titolo dc-sotto">Pagine in prova</strong>
+          <a class="dc-link dc-prova" href="/interior/ia/progetto-finale/">Progetto finale IA · in prova ↗</a>
           <div class="dc-azioni">
             <button type="button" class="dc-primo" data-fai="apri">Apri tutti i corsi su questo dispositivo</button>
             <button type="button" data-fai="chiudi">Richiudi tutti i corsi su questo dispositivo</button>
