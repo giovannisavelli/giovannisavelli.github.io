@@ -8,8 +8,8 @@
   <meta name="description" content="Il progetto di fine anno del corso di Intelligenza Artificiale: uno spazio dell'Accademia, progettato prima e visualizzato poi.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="progetto.css?v=20261206a">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="progetto.css?v=20261206d">
   <script src="progetto.js?v=20261205c" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="f2e9536a-0fe6-48be-82e0-97fccdf87046" data-domains="giovannisavelli.github.io"></script></head>
 <body>
@@ -56,7 +56,6 @@
       <div class="lib-testo">
         <p>Nessuna parte del progetto va fatta per forza con l'IA: siete liberi di usare qualunque strumento, matita, AutoCAD, Rhino, Photoshop. Il senso di questo corso è un altro: <strong>capire dove l'IA vi fa risparmiare tempo</strong>, e dove invece conviene fare da soli.</p>
         <p>Quello che trovate in questa pagina sono <strong>ipotesi di lavoro, non obblighi</strong>. Gli obblighi sono solo le consegne, in fondo.</p>
-        <a class="matita" href="da-dove-parto/"><b>Da dove parto?</b><span>Un esempio di come si può ragionare con l'IA su un progetto nuovo.</span><i>Guarda l'esempio →</i></a>
       </div>
     </section>
 
@@ -336,10 +335,22 @@
 
     <section class="chiusa">
       <p>Il risultato finale è<br><strong>il progetto + il processo.</strong></p>
+    </section>
+
+    <!-- DA DOVE PARTO: apre la pagina coi consigli -->
+    <section class="parto" id="da-dove-parto">
+      <a class="parto-link" href="da-dove-parto/">
+        <span class="parto-prima">Ok, ho letto tutto.</span>
+        <svg class="parto-filtro" width="0" height="0" aria-hidden="true"><filter id="matita" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4" result="o"/><feDisplacementMap in="SourceGraphic" in2="o" scale="5" result="t"/><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="9" result="g"/><feColorMatrix in="g" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 4.5" result="m"/><feComposite in="t" in2="m" operator="in"/></filter></svg>
+        <strong>Da dove parto?</strong>
+        <svg viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M8 30C150 12 330 14 520 20S740 16 790 12C640 24 420 30 230 44C360 38 520 36 640 42"/></svg>
+        <span class="parto-vai">Guarda un esempio →</span>
+      </a>
       <a class="torna-fondo" href="../#lezioni">← Torna al corso</a>
     </section>
   </main>
 
   <footer class="piede">Prof. Giovanni Savelli · Intelligenza Artificiale · AANT</footer>
+<script>{const p=document.querySelector('.parto-link');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){p.classList.add('si');o.disconnect()}},{threshold:.5}).observe(p)}</script>
 </body>
 </html>

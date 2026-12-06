@@ -197,8 +197,8 @@ h1{font-size:clamp(44px,5.4vw,80px);line-height:1.02;letter-spacing:-.045em;font
 .criteri li:nth-child(7){background:linear-gradient(160deg,rgba(119,231,183,.12),var(--bg) 70%)}
 
 /* Chiusa */
-.chiusa{text-align:center;padding-bottom:110px}
-.chiusa p{font-size:clamp(30px,4.4vw,60px);line-height:1.12;letter-spacing:-.035em;color:var(--muted);margin:0 0 40px}
+.chiusa{text-align:center}
+.chiusa p{font-size:clamp(30px,4.4vw,60px);line-height:1.12;letter-spacing:-.035em;color:var(--muted);margin:0 0 0}
 .chiusa strong{color:var(--green);font-weight:650}
 .torna-fondo{display:inline-block;padding:13px 22px;border-radius:999px;border:1px solid var(--green);color:var(--green);font-weight:600;font-size:15px;transition:background .2s,color .2s}
 .torna-fondo:hover{background:var(--green);color:var(--bg)}
@@ -251,10 +251,16 @@ h1{font-size:clamp(44px,5.4vw,80px);line-height:1.02;letter-spacing:-.045em;font
 .qualita-titolo{margin:28px 0 0;font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .qualita-titolo + .qualita{margin-top:12px}
 
-/* Riquadro che apre «Tieni tu la matita» */
-.matita{display:block;margin-top:28px;padding:22px 24px;border:1px solid var(--line);border-left:3px solid #ff5442;border-radius:var(--r);background:var(--panel);transition:border-color .2s}
-.matita:hover,.matita:focus-visible{border-color:#ff5442}
-.matita b{display:block;font-size:21px;font-weight:650;letter-spacing:-.02em}
-.matita span{display:block;color:var(--muted);margin:4px 0 12px}
-.matita i{font-style:normal;font-weight:600;font-size:15px;color:#ff7565}
+/* In fondo: «Da dove parto?», apre la pagina coi consigli */
+.parto{padding-top:clamp(32px,4vw,56px);padding-bottom:clamp(40px,5vw,72px);text-align:center}
+.parto-link{display:flex;flex-direction:column;align-items:center;padding:clamp(44px,6vw,88px) 20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);transition:border-color .25s;margin-bottom:32px}
+.parto-link:hover,.parto-link:focus-visible{border-color:#ff7565}
+.parto-prima{font-size:clamp(20px,2.2vw,30px);color:var(--muted)}
+.parto-link strong{font:400 clamp(86px,13.5vw,200px)/.8 'Reenie Beanie',cursive;color:#ff6a58;margin:18px 0 8px;word-spacing:-.12em;-webkit-text-stroke:clamp(.8px,.09vw,1.4px) #ff6a58;text-shadow:.022em .014em 0 rgba(255,106,88,.8);filter:url(#matita)}
+.parto-link .parto-filtro{position:absolute;width:0;height:0}
+.parto-link svg{filter:url(#matita);width:min(640px,80%);height:clamp(22px,3vw,40px);overflow:visible}
+.parto-link path{fill:none;stroke:#ff5442;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.parto-link.si path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset 1.2s ease-in-out .3s,opacity .1s .3s}
+.parto-vai{margin-top:clamp(20px,2.4vw,34px);padding:13px 26px;border-radius:999px;background:#ff7565;color:#1c0300;font-weight:650}
+@media(prefers-reduced-motion:reduce){.parto-link.si path{transition:none}}
 .dir-griglia button:last-child:nth-child(odd){grid-column:1/-1}
