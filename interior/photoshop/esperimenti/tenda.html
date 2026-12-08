@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0d">
+<title>Le onde della tenda · AANT</title>
+<meta name="description" content="Perché in una foto vediamo la profondità e come la maschera di luce seleziona le luci e le ombre. Corso Photoshop Interior.">
+<style>
+@font-face{font-family:Geist;src:url('../../../app/varianza/fonts/geist-sans-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Geist;src:url('../../../app/varianza/fonts/geist-sans-latin-600-normal.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url('../../../app/varianza/fonts/geist-mono-latin-500-normal.woff2') format('woff2');font-weight:500;font-display:swap}
+:root{color-scheme:dark;--bg:#0a0a0d;--panel:#16161c;--line:rgba(244,241,236,.16);--ink:#f4f1ec;--ink-2:#c3bfbc;--accent:#38bdf8}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 18px/1.45 Geist,system-ui,sans-serif;display:flex;flex-direction:column}
+main{width:min(1500px,calc(100% - 40px),max(760px,calc((100dvh - 440px)*2 + 20px)));margin:auto;padding:16px 0}
+nav{display:flex;gap:10px;margin-bottom:14px}
+button{font:inherit;line-height:1.2;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 18px;min-height:46px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:disabled,.valori.no{opacity:.4;pointer-events:none}
+nav button[aria-current],button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#101016}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+figure{margin:0}figcaption{margin-top:8px;color:var(--ink-2);font-size:16px}
+.scena{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--panel)}
+.scena canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#tre{cursor:grab}#tre:active{cursor:grabbing}
+.strato{opacity:0;transition:opacity .8s}.strato.on{opacity:1}
+#testo{margin:14px 0 12px;font-size:clamp(19px,1.7vw,24px);line-height:1.3;min-height:1.3em}
+#testo b{color:var(--accent);font-weight:600}
+.comandi{display:flex;flex-wrap:wrap;gap:14px;align-items:center;min-height:64px}
+.valori{display:flex;align-items:center;gap:12px}.valori small{font-size:15px;color:var(--ink-2)}.valori input{width:260px;height:30px;accent-color:var(--accent)}
+#bOmbra:hover{border-color:#ff8a3d}#bOmbra[aria-pressed=true]{background:#ff8a3d;border-color:#ff8a3d}
+.mini{display:flex;align-items:center;gap:12px;padding:6px 18px 6px 6px}.mini canvas{width:52px;height:52px;border-radius:6px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.strato{transition:none}}
+.top,.foot{width:min(1500px,calc(100% - 40px));margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top{min-height:68px;border-bottom:1px solid var(--line)}.top a,.foot a{color:inherit;text-decoration:none}.top a:hover{color:var(--accent)}
+.brand{display:inline-flex;align-items:center;gap:12px;font-size:14px;font-weight:600}.brand span:first-child{width:37px;height:37px;display:grid;place-items:center;border:1px solid var(--accent);color:var(--accent);font:500 12px 'Geist Mono',monospace}
+.return{color:var(--ink-2);font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.foot{justify-content:flex-end;padding:10px 0 18px;font-size:14px}.foot a{color:var(--accent)}
+/* dentro la pagina della lezione (?lezione) */
+.dentro{overflow:hidden}.dentro body{min-height:0;background:none}.dentro main{width:100%;padding:3px}.dentro nav,.dentro .top,.dentro .foot{display:none}
+</style>
+<script>if(new URLSearchParams(location.search).has('lezione')&&self!==top)document.documentElement.classList.add('dentro')</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f2e9536a-0fe6-48be-82e0-97fccdf87046" data-domains="giovannisavelli.github.io"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="../../../"><span>GS</span><span>Giovanni Savelli · AANT</span></a><a class="return" href="../#lezione-4">← Corso di Photoshop</a></header>
+<main>
+<nav><button data-p="0">Perché vedi le onde</button><button data-p="1">Seleziona le creste</button><button data-p="2">Usa la maschera</button></nav>
+<div class="due">
+<figure><div class="scena">
+  <canvas id="base" width="1200" height="1200" role="img" aria-label="Foto di una tenda color terracotta"></canvas>
+  <canvas id="cLuce" class="strato" width="1200" height="1200"></canvas><canvas id="cOmbra" class="strato" width="1200" height="1200"></canvas>
+  <canvas id="formiche" width="1200" height="1200"></canvas>
+</div><figcaption>La foto, in 2D</figcaption></figure>
+<figure><div class="scena"><canvas id="tre" role="img" aria-label="La stessa tenda in 3D"></canvas></div><figcaption id="cap3"></figcaption></figure>
+</div>
+<p id="testo" aria-live="polite"></p>
+<div class="comandi" data-c="0"><button id="chiari">Metti luci e ombre</button></div>
+<div class="comandi" data-c="1" hidden><button id="bn" aria-pressed="false">Bianco e nero</button><label class="valori no" id="val">Valori tonali <small>più grigi</small><input id="liv" type="range" min="0" max="1" step=".01" value="0"><small>più bianchi e neri</small></label><button id="ctrl" disabled>Ctrl + clic sul canale</button></div>
+<div class="comandi" data-c="2" hidden><button class="mini" id="bLuce" aria-pressed="false"><canvas width="104" height="104"></canvas>Schiarisci le creste</button><button class="mini" id="bOmbra" aria-pressed="false"><canvas width="104" height="104"></canvas>Scurisci gli avvallamenti</button></div>
+</main>
+<footer class="foot"><a href="../#lezione-4">← Torna al corso</a></footer>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const $=i=>document.getElementById(i),W=1200,P=W*W,cx=$('base').getContext('2d',{willReadFrequently:true}),fx=$('formiche').getContext('2d');
+let foto,sag=new Uint8Array(P),piatta,g=new Uint8Array(P),nero,bianco,passo=0,piattaOra=true,bn=false,sel=false,livello=0,usato=.85,bordo=[],mix=0,anim;
+// ---- la tenda in 3D: è la stessa della foto ----
+const GX=441,GZ=51,uni={mappa:{value:null},nero:{value:0},bianco:{value:1},creste:{value:0},valli:{value:0}};
+const R=new THREE.WebGLRenderer({canvas:$('tre'),antialias:true}),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(27,1,.1,30);
+R.setPixelRatio(Math.min(devicePixelRatio,2));sc.background=new THREE.Color('#15161b');
+cam.position.set(1.5,3.3,4.7);const orb=new OrbitControls(cam,$('tre'));orb.target.set(0,1.2,0);orb.enablePan=orb.enableZoom=false;orb.minPolarAngle=.3;orb.maxPolarAngle=1.9;orb.minAzimuthAngle=-1.2;orb.maxAzimuthAngle=1.2;
+sc.add(new THREE.HemisphereLight('#ffffff','#30323a',1));const dl=new THREE.DirectionalLight('#fff',2);dl.position.set(0,1.6,5);sc.add(dl);
+async function tenda3d(){
+  const q=new Int16Array(await (await fetch('img/tenda/tenda.bin')).arrayBuffer()),n=GX*GZ,pos=new Float32Array(n*3),uv=new Float32Array(n*2),ix=[];
+  for(let i=0;i<n;i++){const x=q[i*3]/4000,y=q[i*3+1]/4000,z=q[i*3+2]/4000;pos.set([x,z,-y],i*3);uv.set([(x+1.25)/2.5,(z+.05)/2.5],i*2)}
+  for(let j=0;j<GZ-1;j++)for(let i=0;i<GX-1;i++){const a=j*GX+i;ix.push(a,a+GX,a+1,a+1,a+GX,a+GX+1)}
+  const ge=new THREE.BufferGeometry;ge.setAttribute('position',new THREE.BufferAttribute(pos,3));ge.setAttribute('uv',new THREE.BufferAttribute(uv,2));ge.setIndex(ix);ge.computeVertexNormals();
+  const m=new THREE.MeshStandardMaterial({color:'#a9a6a2',roughness:.9,side:THREE.DoubleSide});
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,uni);
+    s.vertexShader='varying vec2 vU;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvU=uv;');
+    s.fragmentShader='varying vec2 vU;uniform sampler2D mappa;uniform float nero,bianco,creste,valli;\n'+s.fragmentShader
+     .replace('#include <color_fragment>','#include <color_fragment>\nfloat gr=dot(texture2D(mappa,vU).rgb,vec3(.3,.59,.11));float se=clamp((gr-nero)/(bianco-nero),0.,1.);vec3 bu=vec3(.06,.06,.07),sel=bu+(vec3(.03,.48,.93)-bu)*pow(se,1.7)*creste+(vec3(.95,.27,.03)-bu)*pow(1.-se,1.7)*valli;diffuseColor.rgb=mix(diffuseColor.rgb,sel,max(creste,valli));')
+     .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(.01,.16,.32)*se*se*creste+vec3(.30,.07,.0)*(1.-se)*(1.-se)*valli;')};
+  sc.add(new THREE.Mesh(ge,m));
+  // il profilo dell'onda, in alto e in basso
+  for(const j of[0,GZ-1]){const pt=[];for(let i=0;i<GX;i+=2){const k=(j*GX+i)*3;pt.push(new THREE.Vector3(pos[k],pos[k+1],pos[k+2]))}
+    sc.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pt),660,.007,6),new THREE.MeshBasicMaterial({color:'#f4f1ec'})))}
+  const ot=new THREE.MeshStandardMaterial({color:'#b08b52',roughness:.4,metalness:.3});
+  const ba=new THREE.Mesh(new THREE.CylinderGeometry(.016,.016,2.2,24),ot);ba.rotation.z=Math.PI/2;ba.position.y=2.245;sc.add(ba);
+  for(const e of[-1,1]){const s=new THREE.Mesh(new THREE.SphereGeometry(.036,24,16),ot);s.position.set(e*1.11,2.245,0);sc.add(s)}
+  for(let k=0;k<17;k++){const a=new THREE.Mesh(new THREE.TorusGeometry(.032,.004,8,24),ot);a.rotation.y=Math.PI/2;a.position.set((k/16-.5)*1.89,2.233,0);sc.add(a)}
+  orb.addEventListener('change',rendi);new ResizeObserver(misura).observe($('tre').parentNode);misura()}
+function misura(){const w=$('tre').parentNode.clientWidth;R.setSize(w,w,false);orb.update();rendi()}
+function rendi(){R.render(sc,cam)}
+function colora(c,l=0,v=0){uni.creste.value=c;uni.valli.value=v;const[n,b]=punti(l);uni.nero.value=n/255;uni.bianco.value=b/255;rendi()}
+// ---- la foto ----
+const T={
+ piatta:'In 3D la tenda fa le onde. La foto invece è piatta: <b>senza luci e ombre, le onde spariscono.</b>',
+ onde:'La luce schiarisce le creste e lascia in ombra gli avvallamenti. <b>Da questo il cervello capisce la profondità.</b>',
+ inizio:'Vogliamo selezionare solo le creste. Le creste sono chiare: <b>selezioniamo il chiaro.</b>',
+ bn:'<b>Bianco e nero:</b> via il colore. Ci sono tanti grigi, quindi la selezione è <b>ampia e generica</b>.',
+ liv:'<b>Valori tonali:</b> i grigi diminuiscono, la selezione comincia a stringersi sulle creste.',
+ alto:'Quasi solo bianchi e neri: la selezione è <b>selettiva</b>. Il bianco è selezionato, il nero no.',
+ sel:'<b>Selezione fatta.</b> Bianco e nero e Valori tonali si spengono: hanno finito il loro lavoro.',
+ usa:'La selezione diventa una maschera: bianca sulle creste. <b>Invertita, è bianca sugli avvallamenti.</b>',
+ L:'La Curva schiarisce <b>le creste</b>. Gli avvallamenti restano scuri.',
+ O:'Maschera invertita: la Curva scurisce <b>gli avvallamenti</b>. Le creste restano chiare.',
+ LO:'Creste più chiare, avvallamenti più scuri: <b>la foto è sempre piatta, ma le onde sembrano più profonde.</b>'};
+const C3={n:'La stessa tenda in 3D: trascinala per girarla',s:'In blu, quello che stai selezionando',u:'<b style="color:#38bdf8">Blu</b>: la maschera delle creste. <b style="color:#ff8a3d">Arancio</b>: la stessa, invertita'};
+const dico=k=>{$('testo').innerHTML=T[k]};
+// Valori tonali: il cursore avvicina insieme il punto di nero e il punto di bianco
+function punti(l){return[nero*l,255+(bianco-255)*l]}
+function tab(l){const[n,b]=punti(l),t=new Uint8ClampedArray(256);for(let i=0;i<256;i++)t[i]=(i-n)/(b-n)*255;return t}
+function disegna(){
+  const o=cx.createImageData(W,W),d=o.data,f=foto.data,t=tab(livello);
+  for(let i=0,j=0;i<P;i++,j+=4){
+    if(bn)d[j]=d[j+1]=d[j+2]=t[g[i]];
+    else{const a=sag[i]/255*(1-mix);for(let k=0;k<3;k++)d[j+k]=f[j+k]+(piatta[k]-f[j+k])*a}
+    d[j+3]=255}
+  cx.putImageData(o,0,0)}
+function sfuma(a){cancelAnimationFrame(anim);const da=mix,t0=performance.now(),dur=matchMedia('(prefers-reduced-motion:reduce)').matches?1:1200;
+  (function q(){const k=Math.min(1,(performance.now()-t0)/dur);mix=da+(a-da)*k*k*(3-2*k);disegna();if(k<1)anim=requestAnimationFrame(q)})()}
+// le due Curve: la maschera vale solo sulla tenda, come se fosse dipinta solo lì
+function maschere(l){
+  const t=tab(l),f=foto.data;
+  for(const[c,b,m,e]of[['cLuce','bLuce',v=>v,.74],['cOmbra','bOmbra',v=>255-v,1.3]]){const o=cx.createImageData(W,W),q=cx.createImageData(W,W),cur=Array.from({length:256},(_,i)=>255*(i/255)**e);
+    for(let i=0,j=0;i<P;i++,j+=4){const v=m(t[g[i]])*sag[i]/255;for(let k=0;k<3;k++){o.data[j+k]=cur[f[j+k]];q.data[j+k]=v}o.data[j+3]=v;q.data[j+3]=255}
+    $(c).getContext('2d').putImageData(o,0,0);const x=document.createElement('canvas');x.width=x.height=W;x.getContext('2d').putImageData(q,0,0);$(b).firstElementChild.getContext('2d').drawImage(x,0,0,104,104)}}
+// il tratteggio della selezione, come in Photoshop: dove la selezione passa il 50%
+function contorno(l){const t=tab(l);bordo=[];for(let y=2;y<W;y+=2)for(let x=2;x<W;x+=2){const i=y*W+x,s=t[g[i]]>127;if(s!==t[g[i-2]]>127||s!==t[g[i-2*W]]>127)bordo.push(x,y)}}
+function cammina(ms){fx.clearRect(0,0,W,W);if(!sel||passo!==1)return;const o=ms/60|0;for(const col of['#fff','#000']){fx.fillStyle=col;for(let i=0;i<bordo.length;i+=2)if(((bordo[i]+bordo[i+1]+o)%20<10)===(col==='#fff'))fx.fillRect(bordo[i],bordo[i+1],3,3)}requestAnimationFrame(cammina)}
+function scriviUso(){const L=$('bLuce').ariaPressed==='true',O=$('bOmbra').ariaPressed==='true';$('cLuce').classList.toggle('on',L);$('cOmbra').classList.toggle('on',O);dico(L&&O?'LO':L?'L':O?'O':'usa');
+  colora(L?1:0,usato,O?1:0);$('cap3').innerHTML=L||O?C3.u:C3.n}
+function vai(p){
+  passo=p;document.querySelectorAll('nav button').forEach((b,i)=>i===p?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  document.querySelectorAll('[data-c]').forEach(c=>c.hidden=+c.dataset.c!==p);
+  bn=sel=false;livello=0;$('liv').value=0;$('bn').ariaPressed=$('bLuce').ariaPressed=$('bOmbra').ariaPressed='false';$('val').classList.add('no');$('liv').disabled=$('ctrl').disabled=true;
+  cancelAnimationFrame(anim);$('cLuce').classList.remove('on');$('cOmbra').classList.remove('on');fx.clearRect(0,0,W,W);
+  piattaOra=p===0;mix=p?1:0;disegna();$('chiari').textContent='Metti luci e ombre';
+  if(p===2)maschere(usato);colora(0);$('cap3').textContent=C3.n;dico(['piatta','inizio','usa'][p])}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>vai(+b.dataset.p));
+$('chiari').onclick=()=>{piattaOra=!piattaOra;sfuma(piattaOra?0:1);$('chiari').textContent=piattaOra?'Metti luci e ombre':'Togli luci e ombre';dico(piattaOra?'piatta':'onde')};
+$('bn').onclick=()=>{bn=!bn;sel=false;$('bn').ariaPressed=bn;livello=0;$('liv').value=0;$('val').classList.toggle('no',!bn);$('liv').disabled=$('ctrl').disabled=!bn;disegna();colora(bn?1:0,0);$('cap3').textContent=bn?C3.s:C3.n;dico(bn?'bn':'inizio')};
+$('liv').oninput=()=>{livello=+$('liv').value;disegna();colora(1,livello);dico(livello<.2?'bn':livello<.75?'liv':'alto')};
+$('ctrl').onclick=()=>{usato=livello;contorno(livello);bn=false;sel=true;livello=0;$('bn').ariaPressed='false';$('val').classList.add('no');$('liv').disabled=$('ctrl').disabled=true;disegna();dico('sel');cammina(0)};
+for(const i of['bLuce','bOmbra'])$(i).onclick=()=>{$(i).ariaPressed=$(i).ariaPressed!=='true';scriviUso()};
+const apri=u=>new Promise((s,n)=>{const m=new Image;m.onload=()=>s(m);m.onerror=n;m.src=u});
+const[im,sm]=await Promise.all([apri('img/tenda/foto.jpg'),apri('img/tenda/sagoma.jpg')]);
+cx.drawImage(sm,0,0);const sd=cx.getImageData(0,0,W,W).data;cx.drawImage(im,0,0);foto=cx.getImageData(0,0,W,W);
+{const f=foto.data,s=[0,0,0],ist=new Uint32Array(256);let n=0;
+ for(let i=0,j=0;i<P;i++,j+=4){sag[i]=sd[j];g[i]=.3*f[j]+.59*f[j+1]+.11*f[j+2];if(sag[i]>200){n++;ist[g[i]]++;for(let k=0;k<3;k++)s[k]+=f[j+k]}}
+ piatta=s.map(v=>v/n);const pc=q=>{let a=0;for(let i=0;i<256;i++){a+=ist[i];if(a>=n*q)return i}};nero=pc(.5);bianco=pc(.72)}
+const tx=new THREE.Texture(im);tx.needsUpdate=true;uni.mappa.value=tx;
+await tenda3d();vai(0);
+// nella lezione il riquadro si fa alto quanto l'esperimento
+if(document.documentElement.classList.contains('dentro'))new ResizeObserver(()=>{frameElement.style.height=document.querySelector('main').offsetHeight+'px'}).observe(document.querySelector('main'));
+</script>
+<script>if(!/^http/.test(location.protocol))document.body.insertAdjacentHTML('afterbegin','<p style="position:fixed;z-index:9;top:0;left:0;right:0;margin:0;padding:12px;background:#ffd84d;color:#111">Questa è una copia senza immagini: apri la pagina dal server.</p>')</script>
+</body>
+</html>

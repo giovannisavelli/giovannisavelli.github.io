@@ -588,3 +588,34 @@ body.gs-course--photoshop .prima-dopo-box { max-width:920px; margin:18px 0 0; ov
 body.gs-course--photoshop .prima-dopo-box figcaption { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:14px 16px 16px; }
 body.gs-course--photoshop .prima-dopo-box figcaption span { color:var(--accent); font:500 11px/1.3 var(--mono); letter-spacing:.06em; }
 body.gs-course--photoshop .prima-dopo-box figcaption strong { color:var(--ink); font:600 14px/1.35 var(--sans); }
+
+/* Lezione 4: capitoli ed esperimento della tenda */
+.cap-testa { margin:88px 0 24px; padding-top:26px; border-top:1px solid var(--line); scroll-margin-top:140px; }
+.cap-testa span { color:var(--accent); font:500 12px/1.3 var(--mono); letter-spacing:.08em; }
+.cap-testa h4 { margin:10px 0 0; font:600 clamp(32px,3.6vw,48px)/1.05 var(--sans); letter-spacing:-.04em; }
+.cap-testa--bonus { border-top-style:dashed; }
+.lez-capitoli .lesson-section-copy { font-size:17px; color:var(--ink-2); }
+.lez-capitoli .lesson-section-copy strong { color:var(--ink); }
+.lez-capitoli .lesson-section-title { font-size:clamp(28px,3vw,38px); }
+body.gs-course--photoshop .lez-capitoli .lesson-route p { font-size:15px; }
+@media (min-width:761px) { body.gs-course--photoshop .lesson-route--quattro { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+body.gs-course--photoshop .prima-dopo-box--grande { max-width:1120px; }
+.lesson-section-copy a { color:var(--accent); }
+.lesson-section-copy.dopo-figura { margin-top:24px; }
+.sfera-duo { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:36px; align-items:center; margin-bottom:22px; }
+.sfera-duo svg { display:block; width:100%; height:auto; }
+.tenda-lez { display:grid; grid-template-columns:300px minmax(0,1fr); gap:24px; align-items:start; margin-top:22px; }
+.tenda-passi { display:grid; gap:10px; }
+.tenda-passi button { display:block; width:100%; padding:18px; text-align:left; color:var(--ink); background:var(--bg-2); border:1px solid var(--line); border-radius:16px; cursor:pointer; font:400 15px/1.5 var(--sans); }
+.tenda-passi button:hover, .tenda-passi button[aria-pressed=true] { border-color:var(--accent); }
+.tenda-passi button[aria-pressed=true] { background:rgba(56,189,248,.09); }
+.tenda-passi span { margin-right:10px; color:var(--accent); font:500 13px var(--mono); }
+.tenda-passi strong { font-size:18px; font-weight:600; }
+.tenda-passi em { display:block; margin-top:8px; color:var(--ink-2); font-style:normal; }
+.esperimento-dentro iframe { display:block; width:100%; height:640px; border:0; background:transparent; color-scheme:dark; }
+@media (max-width:900px) { .tenda-lez, .sfera-duo { grid-template-columns:1fr; } }
+body.gs-course--photoshop .lez-capitoli .due-scale { margin-top:18px; }
+body.gs-course--photoshop .lez-capitoli .due-scale p { font-size:15px; }
+body.gs-course--photoshop .maschere-duo { max-width:none; }
+body.gs-course--photoshop .maschere-duo img { height:auto; }
+body.gs-course--photoshop .due-scale .exercise-card > span { color:var(--accent); font:500 11px var(--mono); letter-spacing:.06em; }

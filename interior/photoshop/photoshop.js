@@ -139,3 +139,12 @@
   const rifai = document.querySelector('.pg-rifai');
   if (rifai) { rifai.hidden = !daCadere.length; rifai.addEventListener('click', cadi); }
 })();
+
+// Lezione 4: i tre passaggi accanto alla tenda comandano l'esperimento nel riquadro
+(() => {
+  const passi = [...document.querySelectorAll('.tenda-passi button')], tenda = document.querySelector('.tenda-lez iframe');
+  passi.forEach(b => b.addEventListener('click', () => {
+    passi.forEach(x => x.setAttribute('aria-pressed', x === b));
+    tenda.contentDocument.querySelector(`nav [data-p="${b.dataset.passo}"]`)?.click();
+  }));
+})();
