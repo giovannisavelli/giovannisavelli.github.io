@@ -49,3 +49,52 @@ body.ai-page .ap-schede section > .ap-apri { margin-top: auto; }
 /* un testo da copiare (istruzioni di un Progetto, un prompt) */
 body.ai-page .ap-esempio { max-width: 860px; margin: 0 0 18px; padding: 18px 22px; border-left: 3px solid var(--green, #77e7b7); border-radius: 0 12px 12px 0; background: rgba(119,231,183,.06); color: #e3ece6; font: 400 14.5px/1.7 'Geist Mono', monospace; }
 body.ai-page .ap-testo a { color: var(--green, #77e7b7); }
+/* Lezione 3 · animazione «Come ingrandisce Photoshop»: pixel che si allontanano (9/12/2026) */
+body.ai-page .px-tela { position: relative; height: 270px; margin: 6px 0 4px; overflow: hidden; }
+body.ai-page .px { position: absolute; left: 0; top: 0; border-radius: 6px; transition: transform .9s cubic-bezier(.65,0,.35,1), opacity .6s, background-color .9s, box-shadow .4s; }
+body.ai-page .px { box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); display: grid; place-items: center; border: 2px solid transparent; }
+body.ai-page .px.guardato { box-shadow: 0 0 0 4px var(--green, #77e7b7); }
+body.ai-page .px.px-vuoto { border: 2px dashed rgba(237,241,237,.55); box-shadow: none; }
+body.ai-page .px span { opacity: 0; color: #edf1ed; font: 700 30px Geist, Arial, sans-serif; transition: opacity .4s; }
+body.ai-page .px.px-vuoto.domanda span { opacity: 1; animation: px-pulsa 1.2s ease-in-out infinite; }
+@keyframes px-pulsa { 50% { opacity: .35; } }
+body.ai-page .px-freccia { position: absolute; height: 2px; background: var(--green, #77e7b7); transition: opacity .5s; }
+body.ai-page .px-freccia::after { content: ''; position: absolute; right: -2px; top: -5px; border: 6px solid transparent; border-left: 9px solid var(--green, #77e7b7); border-right: 0; }
+body.ai-page .px-freccia-inv::after { right: auto; left: -2px; border-left: 0; border-right: 9px solid var(--green, #77e7b7); }
+body.ai-page .px-etichetta { position: absolute; transform: translateX(-50%); color: #a9b9ad; font: 600 11px 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; transition: left .9s cubic-bezier(.65,0,.35,1), opacity .5s; }
+body.ai-page .px-conto { position: absolute; left: 50%; transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; width: 100%; color: #edf1ed; font: 500 15px Geist, Arial, sans-serif; text-align: center; transition: opacity .5s; }
+body.ai-page .px-conto i { display: inline-block; width: 16px; height: 16px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+@media (prefers-reduced-motion: reduce) { body.ai-page .px, body.ai-page .px-etichetta { transition: none; } body.ai-page .px.domanda span { animation: none; } }
+/* Lezione 3 · esempi prima e dopo: miniature che aprono uno slider grande (9/12/2026) */
+body.ai-page .ba-galleria { margin: 22px 0 0; }
+body.ai-page .ba-galleria > figcaption { max-width: 780px; margin: 0 0 12px; color: #a9b9ad; font-size: 14px; line-height: 1.6; }
+body.ai-page .ba-galleria > figcaption span { display: block; margin-bottom: 4px; color: var(--green, #77e7b7); font: 600 10px 'Geist Mono', monospace; letter-spacing: .08em; }
+body.ai-page .ba-griglia { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+body.ai-page .ba-due .ba-griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
+body.ai-page .ba-card { display: block; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: zoom-in; }
+body.ai-page .ba-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid rgba(188,230,216,.16); border-radius: 12px; transition: transform .2s, border-color .2s; }
+body.ai-page .ba-card:hover img, body.ai-page .ba-card:focus-visible img { transform: translateY(-3px); border-color: var(--green, #77e7b7); }
+body.ai-page .ba-card strong { display: block; margin: 9px 0 2px; color: #edf1ed; font-size: 15px; }
+body.ai-page .ba-card span { color: #8b9c90; font-size: 13px; line-height: 1.45; }
+@media (max-width: 860px) { body.ai-page .ba-griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ba-over { position: fixed; inset: 0; z-index: 1000; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 18px 72px; background: rgba(4,8,7,.94); }
+.ba-over.aperta { display: flex; }
+.ba-testa { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; width: 100%; max-width: 1600px; margin-bottom: 10px; }
+.ba-testa h3 { margin: 0; color: #edf1ed; font: 700 19px/1.2 Geist, Arial, sans-serif; }
+.ba-testa p { margin: 3px 0 0; color: #8b9c90; font: 500 12px 'Geist Mono', monospace; }
+.ba-tasti { display: flex; gap: 8px; flex: none; }
+.ba-tasti button, .ba-freccia { min-height: 38px; padding: 0 14px; border: 1px solid rgba(188,230,216,.25); border-radius: 999px; background: #0e1513; color: #edf1ed; font: 600 13px Geist, Arial, sans-serif; cursor: pointer; }
+.ba-tasti button[aria-pressed="true"] { background: var(--green, #77e7b7); border-color: var(--green, #77e7b7); color: #0c1a14; }
+.ba-freccia { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; padding: 0; font-size: 22px; }
+.ba-freccia.sx { left: 14px; } .ba-freccia.dx { right: 14px; }
+.ba-quadro { position: relative; overflow: hidden; border-radius: 10px; background: #000; cursor: ew-resize; user-select: none; touch-action: none; }
+.ba-strato { position: absolute; inset: 0; overflow: hidden; }
+.ba-strato.p { clip-path: inset(0 calc(100% - var(--x, 50%)) 0 0); }
+.ba-vista { position: absolute; inset: 0; transition: transform .25s; }
+.ba-vista img { display: block; width: 100%; height: 100%; pointer-events: none; }
+.ba-riga { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 6px rgba(0,0,0,.5); pointer-events: none; }
+.ba-riga::after { content: '‹ ›'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 4px 10px; border-radius: 20px; background: #fff; color: #111; font: 700 14px Geist, Arial, sans-serif; }
+.ba-eti { position: absolute; top: 10px; padding: 3px 10px; border-radius: 6px; background: rgba(0,0,0,.65); color: #edf1ed; font: 600 12px Geist, Arial, sans-serif; pointer-events: none; }
+.ba-eti.s { left: 10px; } .ba-eti.d { right: 10px; }
+@media (max-width: 700px) { .ba-over { padding: 14px 10px 64px; } .ba-freccia { top: auto; bottom: 12px; transform: none; } .ba-testa { flex-direction: column; align-items: flex-start; } }
+body.ai-page .ba-tre .ba-griglia { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 900px; }

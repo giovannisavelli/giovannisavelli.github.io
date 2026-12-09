@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="course-ai.css?v=riordino-20261109">
   <link rel="stylesheet" href="guida-strumenti.css?v=20261104-ecosistemi01">
   <link rel="stylesheet" href="glossario.css?v=20261127c">
-  <link rel="stylesheet" href="appunti.css?v=20261130e">
+  <link rel="stylesheet" href="appunti.css?v=20261209d">
   <script src="glossario.js?v=lettura-20261110b" defer></script>
   <script src="glossario-zoom.js?v=20261127" defer></script>
   <link rel="stylesheet" href="ghost-scena.css?v=riordino-20261109">
@@ -61,12 +61,27 @@
       "Higgsfield e gli altri siti che raccolgono i modelli",
       "Dietro le quinte: API, MCP e skill"
      ]
+    },
+    "3": {
+     "titolo": "Gli enhancer: ingrandire e migliorare",
+     "ore": "4 ore · in preparazione",
+     "voci": [
+      "Ingrandire, una volta: la media dei vicini in Photoshop",
+      "Animazione: come Photoshop crea i pixel nuovi",
+      "Ingrandire con l’IA: upscale ed enhance",
+      "La manopola della creatività",
+      "Non fa miracoli: migliore il materiale, migliore il risultato",
+      "Gli strumenti e quanto costano",
+      "Esempi prima e dopo"
+     ]
     }
    }
   };
   </script>
   <script src="../../assets/agenda.js?v=20261029d" defer></script>
   <script src="course-ai.js?v=date-20261117" defer></script>
+  <script src="ingrandire-anim.js?v=20261209d" defer></script>
+  <script src="prima-dopo.js?v=20261209c" defer></script>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="f2e9536a-0fe6-48be-82e0-97fccdf87046" data-domains="giovannisavelli.github.io"></script></head>
 <body class="ai-page">
@@ -128,7 +143,7 @@
           <ol class="lesson-index" aria-label="Incontri del corso">
             <li><a href="#lezione-1"><span class="lesson-index-number">01</span><strong>Gli LLM e gli strumenti</strong><small>4 ore · traccia iniziale</small><span class="lesson-index-arrow" aria-hidden="true">→</span></a></li>
             <li><a href="#lezione-2"><span class="lesson-index-number">02</span><strong>Dentro ChatGPT: prompt e strumenti</strong><small>4 ore · in preparazione</small><span class="lesson-index-arrow" aria-hidden="true">→</span></a></li>
-            <li class="pending"><span class="lesson-card"><span class="lesson-index-number">03</span><strong>Lezione in preparazione</strong><small>4 ore</small><span class="lesson-index-status">In arrivo</span></span></li>
+            <li><a href="#lezione-3"><span class="lesson-index-number">03</span><strong>Gli enhancer: ingrandire e migliorare</strong><small>4 ore · in preparazione</small><span class="lesson-index-arrow" aria-hidden="true">→</span></a></li>
             <li class="pending"><span class="lesson-card"><span class="lesson-index-number">04</span><strong>Lezione in preparazione</strong><small>4 ore</small><span class="lesson-index-status">In arrivo</span></span></li>
             <li class="pending"><span class="lesson-card"><span class="lesson-index-number">05</span><strong>Lezione in preparazione</strong><small>4 ore</small><span class="lesson-index-status">In arrivo</span></span></li>
           </ol>
@@ -405,6 +420,86 @@
                 <article><h4>MCP</h4><dl><dt>CHI LO USA</dt><dd>Un assistente IA, come Claude o Gemini.</dd><dt>CHI DECIDE I PASSAGGI</dt><dd>L’assistente, mentre parli con lui, in base a quello che chiedi.</dd><dt>ESEMPIO</dt><dd>Claude che mette una luce in Cinema 4D.</dd></dl></article>
               </div>
               <p class="glo-nota-api">Spesso dietro ai pulsanti di un pannello MCP ci sono proprio delle API: MCP le rende facili da usare per un assistente.</p>
+
+              </div>
+            </details>
+            <details class="lesson-note" id="lezione-3" name="appunti-lezioni">
+              <summary><span class="lesson-note-number">03</span><span class="lesson-note-main"><strong>Gli enhancer: ingrandire e migliorare</strong><small>Terza lezione · in preparazione</small></span><span class="lesson-note-toggle" aria-hidden="true"></span></summary>
+              <div class="lesson-note-content">
+                <div class="lesson-opening"><span class="section-meta">TERZA LEZIONE · 4 ORE</span><h3>Più pixel, più dettagli?</h3><p>Un render veloce, una foto del cliente troppo piccola, un’immagine generata a bassa risoluzione: prima o poi capita di doverla ingrandire. Oggi vediamo come si faceva prima, che cosa fanno di diverso gli enhancer, che cosa non possono fare, e quali strumenti ci sono, con i prezzi.</p></div>
+
+                <h4 class="ap-titolo" id="lez3-prima"><span>03 / A</span>Ingrandire, una volta</h4>
+                <p class="ap-testo">Un’immagine di 1000 pixel che vogliamo di 2000 ha bisogno di <strong>quattro volte i pixel</strong>: tre su quattro non esistono. Quando la ingrandisci, Photoshop deve inventarli. Lo fa con un calcolo: guarda i pixel vicini e dà al pixel nuovo un colore di mezzo.</p>
+                <figure class="glo-anim ap-anim" id="px-anim" aria-label="Animazione: come Photoshop crea i pixel nuovi quando ingrandisce">
+                  <figcaption><span>GUARDA COME FUNZIONA</span><strong>Quando ingrandisci, Photoshop <em>calcola</em> i pixel nuovi con i colori di quelli vicini.</strong></figcaption>
+                  <p class="glo-didascalia" aria-live="polite"><span class="glo-passo"></span><span class="glo-frase"></span></p>
+                  <div class="glo-comandi">
+                    <button type="button" data-glo="play">▶ Play</button>
+                    <button type="button" data-glo="indietro">← Indietro</button>
+                    <button type="button" data-glo="avanti">Avanti →</button>
+                    <button type="button" data-glo="dacapo">↺ Da capo</button>
+                  </div>
+                  <div class="px-tela" aria-hidden="true"></div>
+                </figure>
+                <p class="ap-testo ap-sotto"><strong>Il limite.</strong> Mescolare non aggiunge niente: distribuisce i colori che c’erano già. Per questo un’immagine ingrandita così è più grande ma più morbida, quasi sfocata, e i dettagli che non c’erano non compaiono.</p>
+
+                <h4 class="ap-titolo" id="lez3-ia"><span>03 / B</span>Ingrandire con l’IA</h4>
+                <p class="ap-testo">Un enhancer non fa la media dei vicini. È un modello addestrato su milioni di immagini: <strong>riconosce che cosa c’è</strong> (un mattone, un tessuto, una pelle, una foglia) <strong>e disegna i dettagli che di solito ci sono</strong>. È lo stesso principio dei modelli di immagini della lezione 2, applicato a un’immagine che esiste già.</p>
+                <div class="ap-schede">
+                  <section><span>Upscale</span><h5>Più grande</h5><p>Aumenta i pixel, cercando di restare fedele all’originale. È quello che chiedi quando l’immagine va bene ma è troppo piccola, per esempio per la stampa.</p></section>
+                  <section><span>Enhance</span><h5>Più ricca</h5><p>Migliora l’immagine, anche senza ingrandirla: materiali più credibili, pelle più naturale, dettagli più nitidi. Spesso le due cose avvengono insieme, e molti strumenti le chiamano allo stesso modo.</p></section>
+                  <section><span>Attenzione</span><h5>Plausibile, non vero</h5><p>I dettagli aggiunti nell’originale non c’erano: sono come quelli che il modello ha visto più spesso. Su un muro va benissimo; su un tessuto del cliente, un logo o un volto può essere un problema.</p></section>
+                </div>
+                <p class="ap-testo ap-sotto"><strong>Anche Photoshop oggi ha l’IA.</strong> In Dimensione immagine c’è «Mantieni dettagli 2.0», che usa un modello addestrato; in Camera Raw c’è «Super risoluzione», che raddoppia i lati della foto; e l’ingrandimento generativo usa Firefly o modelli di altre aziende. Quindi la differenza non è «Photoshop contro IA», ma <strong>media dei vicini contro dettagli immaginati</strong>.</p>
+
+                <figure class="ba-galleria">
+                  <figcaption><span>PRIMA E DOPO</span>Clicca un’immagine per aprirla e trascina la riga bianca. Con lo zoom si vedono i dettagli aggiunti.</figcaption>
+                  <div class="ba-griglia">
+                    <button type="button" class="ba-card" data-ba="33" data-ba-titolo="La frutta" data-ba-imp="Magnific · 2× · 3d Renders · Creativity 3 · da 1244×1140 a 2488×2280 px · qui un ritaglio a grandezza vera"><img src="enhancer/33-min.jpg" alt="La frutta: anteprima del risultato" loading="lazy"><strong>La frutta</strong><span>Guarda le bucce e i riflessi sulla frutta.</span></button><button type="button" class="ba-card" data-ba="36" data-ba-titolo="Il giardino" data-ba-imp="Magnific · 2× · 3d Renders · Creativity 2 · da 1538×2000 a 3072×4000 px · qui un ritaglio a grandezza vera"><img src="enhancer/36-min.jpg" alt="Il giardino: anteprima del risultato" loading="lazy"><strong>Il giardino</strong><span>Guarda il tessuto della dormeuse e le piume del cigno.</span></button><button type="button" class="ba-card" data-ba="116" data-ba-titolo="Il ritratto" data-ba-imp="Magnific · 2× · Portraits (Soft) · Creativity 2 · da 2048×2048 a 4096×4096 px · qui un ritaglio a grandezza vera"><img src="enhancer/116-min.jpg" alt="Il ritratto: anteprima del risultato" loading="lazy"><strong>Il ritratto</strong><span>Guarda ciglia, rughe e pelle.</span></button><button type="button" class="ba-card" data-ba="krea" data-ba-titolo="Il termostato" data-ba-imp="Krea · modello Magnific Precise · 2× · Sharpen 7 · Smart Grain 7 · Ultra Detail 55 · da 5000×3354 a 10000×6704 px · qui un ritaglio a grandezza vera"><img src="enhancer/krea-min.jpg" alt="Il termostato: anteprima del risultato" loading="lazy"><strong>Il termostato</strong><span>Guarda il viso del ragazzo e la maglia.</span></button>
+                  </div>
+                </figure>
+
+                <h4 class="ap-titolo" id="lez3-creativita"><span>03 / C</span>La manopola della creatività</h4>
+                <p class="ap-testo">Quasi tutti gli enhancer hanno un controllo che decide <strong>quanto il modello può inventare</strong>. In Magnific si chiama proprio Creativity, e accanto c’è quanto il risultato deve somigliare all’originale. Più la alzi, più l’immagine si arricchisce e più si allontana da quella di partenza.</p>
+                <div class="ap-schede">
+                  <section><span>Bassa</span><h5>Fedele</h5><p>Bordi più netti, un po’ di grana, nessuna sorpresa. È quella da usare sui lavori per un cliente, quando l’immagine deve restare quella approvata.</p></section>
+                  <section><span>Media</span><h5>Arricchisce</h5><p>Aggiunge dettagli ai materiali: venature del legno, trama dei tessuti, piccole imperfezioni. Spesso rende più credibile un render troppo pulito.</p></section>
+                  <section><span>Alta</span><h5>Reinventa</h5><p>Cambia oggetti, aggiunge cose che non c’erano, modifica volti e scritte. Può essere utile per esplorare, mai su un’immagine che deve restare fedele.</p></section>
+                </div>
+                <p class="ap-testo ap-sotto"><strong>Il controllo resta vostro.</strong> Dopo l’enhance si confronta il risultato con l’originale, zona per zona: il tessuto è ancora quello? Le scritte e il logo sono rimasti uguali? Le facce sono ancora quelle? Se no, si abbassa la creatività e si rifà.</p>
+
+                <figure class="ba-galleria ba-tre">
+                  <figcaption><span>STESSA FOTO, TRE CREATIVITÀ</span>Più la creatività sale, più l’IA inventa. Con la 7 il viso non è più quello della foto: è un’altra persona molto simile. Confronta ognuna con l’originale.</figcaption>
+                  <div class="ba-griglia">
+                    <button type="button" class="ba-card" data-ba="6" data-ba-titolo="Creatività −3" data-ba-imp="Magnific · 2× · Portraits (Soft) · Creativity −3 · Resemblance 3 · HDR 0 · da 2048×2048 a 4096×4096 px · qui un ritaglio a grandezza vera"><img src="enhancer/6-min.jpg" alt="Creatività −3: anteprima del risultato" loading="lazy"><strong>Creatività −3</strong><span>Resta quasi uguale all’originale.</span></button><button type="button" class="ba-card" data-ba="7" data-ba-titolo="Creatività 3" data-ba-imp="Magnific · 2× · Portraits (Soft) · Creativity 3 · Resemblance 5 · HDR 3 · Fractality −6 · da 2048×2048 a 4096×4096 px · qui un ritaglio a grandezza vera"><img src="enhancer/7-min.jpg" alt="Creatività 3: anteprima del risultato" loading="lazy"><strong>Creatività 3</strong><span>Più dettagli nella pelle e nei capelli.</span></button><button type="button" class="ba-card" data-ba="8" data-ba-titolo="Creatività 7" data-ba-imp="Magnific · 2× · Portraits (Soft) · Creativity 7 · Resemblance 5 · HDR 3 · Fractality −6 · da 2048×2048 a 4096×4096 px · qui un ritaglio a grandezza vera"><img src="enhancer/8-min.jpg" alt="Creatività 7: anteprima del risultato" loading="lazy"><strong>Creatività 7</strong><span>Cambia il viso: guarda bocca e denti.</span></button>
+                  </div>
+                </figure>
+
+                <h4 class="ap-titolo" id="lez3-miracoli"><span>03 / D</span>Non fa miracoli</h4>
+                <p class="ap-testo">Un enhancer lavora con quello che gli dai. <strong>Migliore è il materiale di partenza, migliore è il risultato.</strong> Con un’immagine buona deve inventare poco e resta fedele; con un’immagine scarsa deve inventare quasi tutto, e il risultato diventa un’altra immagine.</p>
+                <div class="ap-schede">
+                  <section><span>Immagini troppo piccole</span><h5>Tira a indovinare</h5><p>Da un’immagine minuscola non si capisce che cosa c’era: un muro di mattoni, un pavimento in cotto e un tessuto rosso, rimpiccioliti abbastanza, diventano gli stessi pochi pixel. L’enhancer ne sceglie uno, non necessariamente quello giusto.</p></section>
+                  <section><span>Render fatti male</span><h5>Gli errori restano</h5><p>Se la luce è sbagliata, le proporzioni non tornano, la modellazione è povera o i materiali sono piatti, l’enhancer non lo sa: rende tutto più nitido, errori compresi. Non trasforma un render sbagliato in un render giusto.</p></section>
+                  <section><span>Il metodo</span><h5>Prima si sistema, poi si migliora</h5><p>Luce, inquadratura, proporzioni e materiali si decidono nel render. L’enhancer arriva alla fine, come una rifinitura: aggiunge credibilità a un’immagine che funziona già.</p></section>
+                </div>
+
+                <figure class="ba-galleria ba-due">
+                  <figcaption><span>DA 721 PIXEL, INGRANDITA 8 VOLTE</span>Un’immagine di partenza minuscola. Con poca creatività resta impastata; con tanta diventa nitida, ma l’IA ridisegna la scena.</figcaption>
+                  <div class="ba-griglia">
+                    <button type="button" class="ba-card" data-ba="39" data-ba-titolo="Creatività 1" data-ba-imp="Magnific · 8× · 3d Renders · Sharpy · Creativity 1 · da 721×434 a 5760×3456 px"><img src="enhancer/39-min.jpg" alt="Creatività 1: anteprima del risultato" loading="lazy"><strong>Creatività 1</strong><span>Resta impastata.</span></button><button type="button" class="ba-card" data-ba="40" data-ba-titolo="Creatività 3" data-ba-imp="Magnific · 8× · 3d Renders · Sharpy · Creativity 3 · da 721×434 a 5760×3456 px"><img src="enhancer/40-min.jpg" alt="Creatività 3: anteprima del risultato" loading="lazy"><strong>Creatività 3</strong><span>Nitida, ma ridisegnata.</span></button>
+                  </div>
+                </figure>
+
+                <h4 class="ap-titolo" id="lez3-strumenti"><span>03 / E</span>Gli strumenti e quanto costano</h4>
+                <p class="ap-testo">Gli enhancer sono tanti e cambiano spesso. Qui ne vediamo tre tra i più usati. Quasi tutti si pagano a crediti, come le piattaforme della lezione 2: il costo di un’immagine dipende da quanto la ingrandisci.</p>
+                <div class="ap-schede">
+                  <section><span>Il più famoso</span><h5>Magnific</h5><p>Nato come enhancer, con le manopole della creatività e della somiglianza all’originale. Ad aprile 2026 Freepik ha preso il suo nome: oggi è dentro una piattaforma con generatori di immagini e video. Piani da 16 € al mese (12 € con l’abbonamento annuale), Plus da 36 € (27 €), Pro da 88 € (66 €).</p></section>
+                  <section><span>Piattaforma</span><h5>Krea</h5><p>Ha il suo Enhancer insieme a tanti modelli di immagini e video. C’è un piano gratuito, con 100 unità di calcolo al giorno. Piani a pagamento: Basic da 9 $ al mese (5 $ con l’annuale), Pro da 35 $ (21 $), Max da 105 $ (63 $).</p></section>
+                  <section><span>Dentro Adobe</span><h5>Photoshop</h5><p>L’ingrandimento generativo usa i modelli di Adobe (Firefly) o di altre aziende, e consuma crediti generativi dell’abbonamento Adobe: 10 crediti per un’immagine fino a 25 megapixel, 20 fino a 67. «Mantieni dettagli 2.0» e la Super risoluzione di Camera Raw non consumano crediti.</p></section>
+                </div>
+                <p class="ap-testo ap-sotto"><strong>Esistono anche enhancer gratuiti</strong>, online o da installare sul computer. Per provare vanno bene, ma la qualità è più bassa: i dettagli aggiunti sono meno credibili.</p>
+                <p class="ap-testo"><strong>Prima di pagare, fate il conto.</strong> I crediti non sono euro. Prima di un lavoro guardate quanti ne costa un’immagine alla risoluzione che vi serve e quante prove pensate di fare. E con il lavoro di un cliente leggete che cosa la piattaforma fa dei file caricati.</p>
+                <p class="ap-nota">Prezzi verificati sulle pagine ufficiali il 9 dicembre 2026, per un utente singolo e IVA esclusa: <a href="https://www.magnific.com/pricing" target="_blank" rel="noopener">Magnific</a> · <a href="https://www.krea.ai/pricing" target="_blank" rel="noopener">Krea</a> · <a href="https://helpx.adobe.com/photoshop/desktop/repair-retouch/clean-restore-images/enhance-image-quality-with-generative-upscale.html" target="_blank" rel="noopener">Adobe, ingrandimento generativo</a>. Cambiano spesso.</p>
 
               </div>
             </details>
