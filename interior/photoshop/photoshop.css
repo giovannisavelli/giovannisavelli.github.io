@@ -600,6 +600,7 @@ body.gs-course--photoshop .prima-dopo-box figcaption strong { color:var(--ink); 
 body.gs-course--photoshop .lez-capitoli .lesson-route p { font-size:15px; }
 @media (min-width:761px) { body.gs-course--photoshop .lesson-route--quattro { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 body.gs-course--photoshop .prima-dopo-box--grande { max-width:1120px; }
+body.gs-course--photoshop .poster-comparison--intere img { height:auto; aspect-ratio:auto; object-fit:contain; }
 .lesson-section-copy a { color:var(--accent); }
 .lesson-section-copy.dopo-figura { margin-top:24px; }
 .sfera-duo { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:36px; align-items:center; margin-bottom:22px; }
@@ -619,3 +620,32 @@ body.gs-course--photoshop .lez-capitoli .due-scale p { font-size:15px; }
 body.gs-course--photoshop .maschere-duo { max-width:none; }
 body.gs-course--photoshop .maschere-duo img { height:auto; }
 body.gs-course--photoshop .due-scale .exercise-card > span { color:var(--accent); font:500 11px var(--mono); letter-spacing:.06em; }
+
+/* Modalità di fusione: banco di prova (lezione 5) */
+body.gs-course--photoshop .adjustment-list:has(.fusioni) { max-width:1120px; }
+body.gs-course--photoshop .fusioni .adjustment-content { max-width:none; }
+body.gs-course--photoshop .fusioni .adjustment-content > p { max-width:760px; }
+body.gs-course--photoshop .fus-banco { margin:18px 0 22px; padding:14px; border:1px solid var(--line); border-radius:16px; background:var(--bg-2); }
+body.gs-course--photoshop .fus-risultato { position:relative; isolation:isolate; overflow:hidden; border-radius:10px; }
+body.gs-course--photoshop .fus-risultato img { display:block; width:100%; height:auto; }
+body.gs-course--photoshop .fus-risultato .fus-sopra { position:absolute; inset:0; height:100%; }
+body.gs-course--photoshop .fus-scala { display:flex; justify-content:space-between; margin-top:6px; color:var(--accent); font:500 10px/1.2 var(--mono); letter-spacing:.06em; }
+body.gs-course--photoshop .fus-tasti { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 12px; }
+body.gs-course--photoshop .fus-tasti button { padding:8px 14px; border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--ink); font:500 13px var(--sans); cursor:pointer; }
+body.gs-course--photoshop .fus-tasti button[aria-pressed="true"] { border-color:var(--accent); background:var(--accent); color:#06121c; }
+body.gs-course--photoshop .fus-banco .fus-frase { min-height:3.2em; margin:0; max-width:820px; color:var(--ink); font:400 15px/1.6 var(--sans); }
+body.gs-course--photoshop .fus-regole { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:10px; margin:0 0 18px; }
+body.gs-course--photoshop .fus-regole > div { padding:15px 16px; border:1px solid var(--line); border-radius:14px; background:var(--bg-2); }
+body.gs-course--photoshop .fus-regole strong { display:block; margin-bottom:8px; color:var(--ink); font:700 16px/1.3 var(--sans); }
+body.gs-course--photoshop .fus-regole p { font-size:13.5px; }
+body.gs-course--photoshop .fus-regole .fus-uso, body.gs-course--photoshop .fus-frase .fus-uso { margin-top:8px; opacity:.8; }
+body.gs-course--photoshop .fus-frase strong { display:block; margin-bottom:6px; color:var(--accent); font:700 16px/1.3 var(--sans); }
+body.gs-course--photoshop .fus-frase p { color:var(--ink); font-size:15px; }
+body.gs-course--photoshop .fus-bn { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 14px; }
+body.gs-course--photoshop .fus-bn span { margin-right:4px; color:var(--accent); font:500 10px/1.2 var(--mono); letter-spacing:.06em; }
+body.gs-course--photoshop .fus-bn button { padding:6px 12px; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--ink); font:500 12px var(--sans); cursor:pointer; }
+body.gs-course--photoshop .fus-bn button[aria-pressed="true"] { border-color:var(--ink); background:var(--ink); color:#06121c; }
+body.gs-course--photoshop .fus-banco.bn-sopra .fus-sopra, body.gs-course--photoshop .fus-banco.bn-foto .fus-risultato img:first-child { filter:grayscale(1); }
+body.gs-course--photoshop .fusioni .lesson-section-title { margin-top:26px; }
+body.gs-course--photoshop .fus-menu { margin:0 0 16px; padding-left:20px; max-width:820px; }
+body.gs-course--photoshop .fus-menu li { margin:4px 0; font-size:14px; line-height:1.55; }

@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/studio.css?v=riordino-20261109">
     <link rel="stylesheet" href="../../assets/agenda.css?v=20261029d">
-    <link rel="stylesheet" href="photoshop.css?v=luce-20261208a">
+    <link rel="stylesheet" href="photoshop.css?v=fusioni-20261213e">
     <script src="../../assets/schede.js?v=ritorno-20261130c"></script>
     <script src="../../assets/fx/effetti.js?v=lettura-20261110b" defer></script>
     <script>
@@ -81,6 +81,7 @@
        "ore": "4 ore",
        "voci": [
         "La stanza delle due sedie: ombra e colore",
+        "La carta da parati: Distorci, oggetti avanzati e Sovrapponi",
         "Guarda il cambiamento: prima e dopo",
         "Dalla grafica alla fotografia",
         "Trova i quattro angoli",
@@ -99,7 +100,7 @@
     </script>
     <script src="../../assets/agenda.js?v=20261029d" defer></script>
     <script src="../../assets/studio.js?v=lettura-20261110b" defer></script>
-    <script src="photoshop.js?v=luce-20261207" defer></script>
+    <script src="photoshop.js?v=fusioni-20261213e" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="f2e9536a-0fe6-48be-82e0-97fccdf87046" data-domains="giovannisavelli.github.io"></script></head>
 <body class="corso gs-course--photoshop">
 <header class="top" id="top" data-testata></header>
@@ -565,7 +566,113 @@
             <div class="exercise-result"><p><strong>Adesso prova tu:</strong> scegli una stanza e inserisci le sedie. Poi cambia stanza, tenendo gli stessi livelli. Che cosa funziona ancora, e che cosa devi correggere?</p></div>
             <div class="lesson-materials"><div><strong>I file delle sedie</strong><p>Sul Drive dell’Accademia. Le stanze: <em>Immagine base.jpg</em>, <em>stanza-blu.png</em>, <em>Salone Parigino.png</em> e <em>Salone anni 70.png</em>. Per le sedie: <em>Stanza con sedie Clay.jpg</em>, <em>Alpha sedie.jpg</em> e <em>Ombra Sedie.jpg</em>. <em>Sedie Scontornate.png</em> ha le sedie già pronte, <em>Interno Clay.jpg</em> è la stanza bianca vuota. <em>Test Sedie.tif</em> è il mio file di lavoro: è molto grande, scaricalo per aprirlo in Photoshop.</p></div><a href="https://drive.google.com/drive/folders/1Dbsg194jw3jURbshlmLmhyKO1QlSOJ09?usp=sharing" target="_blank" rel="noopener noreferrer">Apri i file su Drive ↗</a></div>
 
-            <div class="cap-testa" id="lez5-manifesti"><span>02 / SETTE SUPERFICI</span><h4>I manifesti</h4></div>
+            <div class="cap-testa" id="lez5-carta"><span>02 / UNA PARETE INTERA</span><h4>La stanza con la carta da parati</h4></div>
+            <p class="lesson-section-copy">Le sedie erano oggetti appoggiati nella stanza. Adesso cambiamo la stanza stessa: rivestiamo le pareti con una carta da parati. Il cliente ha dieci campioni e vuole vederli tutti. <strong>La prospettiva delle pareti la sistemi una volta sola; la carta la cambi quante volte vuoi.</strong> Sono gli oggetti avanzati a permetterlo.</p>
+            <p class="lesson-section-copy">Partiamo da una foto vera: pareti grigie, tre cornici vuote, un mobile con una lampada. E da un <strong>modulo</strong>, un pezzo di carta che si ripete: il bordo destro continua nel sinistro, quello in alto in quello in basso, e la giuntura non si vede.</p>
+            <div class="poster-comparison poster-comparison--intere" aria-label="Il modulo della carta da parati, da solo e ripetuto">
+                <figure><img src="materiali/carta-da-parati/modulo.jpg" width="800" height="492" loading="lazy" decoding="async" alt="Il modulo della carta da parati: triangoli grigi e antracite con sottili linee dorate."><figcaption><span>IL MODULO</span><strong>Un pezzo solo</strong></figcaption></figure>
+                <figure><img src="materiali/carta-da-parati/modulo-3x3.jpg" width="1400" height="861" loading="lazy" decoding="async" alt="Lo stesso modulo ripetuto tre volte in larghezza e tre in altezza: il disegno continua senza giunture."><figcaption><span>NOVE VOLTE</span><strong>Le giunture non si vedono</strong></figcaption></figure>
+            </div>
+            <p class="lesson-section-copy dopo-figura">Ecco la stanza prima e dopo. Trascina la linea.</p>
+            <figure class="prima-dopo-box prima-dopo-box--grande">
+                <div class="prima-dopo">
+                    <img src="materiali/carta-da-parati/stanza-vuota.jpg" width="1600" height="1086" loading="lazy" decoding="async" alt="La stanza di partenza: pareti grigie, tre cornici nere vuote, un mobile di legno con una lampada accesa.">
+                    <img class="pd-dopo" src="materiali/carta-da-parati/finale.jpg" width="1600" height="1086" loading="lazy" decoding="async" alt="La stessa stanza con la carta a triangoli su tutte e due le pareti. La luce della finestra e l'alone della lampada si vedono anche sulla carta; in una cornice c'è una foto con caffè e croissant.">
+                    <input type="range" min="0" max="100" value="50" aria-label="Sposta la linea per confrontare la stanza prima e dopo" oninput="this.parentNode.style.setProperty('--pos',this.value+'%')">
+                    <span class="pd-linea" aria-hidden="true"></span>
+                    <span class="pd-et pd-et--prima" aria-hidden="true">PRIMA</span>
+                    <span class="pd-et pd-et--dopo" aria-hidden="true">DOPO</span>
+                </div>
+                <figcaption><span>LA STANZA, PRIMA E DOPO</span><strong>Guarda la luce sulla carta</strong></figcaption>
+            </figure>
+
+            <h4 class="lesson-section-title">Due strade per la prospettiva</h4>
+            <p class="lesson-section-copy">La carta deve seguire le due pareti, che vanno verso l’angolo. In Photoshop ci sono due strade. Le ho provate tutte e due.</p>
+            <div class="poster-comparison poster-comparison--intere" aria-label="La carta messa con il Fuoco prospettico e con Distorci">
+                <figure><img src="materiali/carta-da-parati/fuoco-prospettico.jpg" width="1600" height="1086" loading="lazy" decoding="async" alt="La carta sulle due pareti, messa con il Fuoco prospettico. È ancora piatta: niente luce della finestra, niente lampada."><figcaption><span>01 / FUOCO PROSPETTICO</span><strong>Veloce, ma diventa pixel</strong></figcaption></figure>
+                <figure><img src="materiali/carta-da-parati/distorci.jpg" width="1600" height="1086" loading="lazy" decoding="async" alt="La stessa stanza con la carta messa a mano, una parete alla volta, con Distorci sugli oggetti avanzati."><figcaption><span>02 / DISTORCI + OGGETTO AVANZATO</span><strong>Una parete alla volta, sempre modificabile</strong></figcaption></figure>
+            </div>
+            <p class="lesson-section-copy dopo-figura">Il <strong>Fuoco prospettico</strong> è comodo: disegni le due pareti come due piani, incolli la carta e lei gira l’angolo da sola. Ma il risultato sono pixel. Se il cliente sceglie un’altra carta, ricominci da capo.</p>
+            <p class="lesson-section-copy">Con <strong>Distorci</strong> lavori una parete alla volta, e ogni parete è un oggetto avanzato. È un po’ più lento la prima volta, ma poi cambiare carta costa un doppio clic. È la strada dell’esercizio.</p>
+            <div class="adjustment-list" role="group" aria-label="Come si usa il Fuoco prospettico">
+                <details class="adjustment-item"><summary><strong>Come si usa il Fuoco prospettico?</strong><span class="adjustment-icon" aria-hidden="true"></span></summary><div class="adjustment-content"><p>Apri la carta già ripetuta, selezionala tutta e copiala (<strong>Ctrl + A</strong>, <strong>Ctrl + C</strong>). Torna nella stanza, crea un livello vuoto e apri <strong>Filtro → Fuoco prospettico</strong>. Con lo strumento <strong>Crea piano</strong> clicca i quattro angoli della prima parete. Poi tieni premuto <strong>Ctrl</strong> e trascina il quadratino al centro del lato verso l’angolo: nasce il piano della seconda parete. Incolla con <strong>Ctrl + V</strong>, trascina la carta dentro il piano e ridimensionala con <strong>T</strong>.</p></div></details>
+            </div>
+
+            <div class="lesson-route lesson-route--quattro" aria-label="I passaggi della carta da parati">
+                <section><span>PASSAGGIO 1</span><h4>Prepara la carta</h4><p>Ripeti il modulo finché copre una parete intera, con un po’ di margine. Il modo più veloce: <strong>Modifica → Definisci pattern</strong> sul modulo, poi riempi un livello grande con quel pattern.</p><p>Converti il livello in <strong>Oggetto avanzato</strong>. Te ne serve uno per parete.</p></section>
+                <section><span>PASSAGGIO 2</span><h4>Piegala sulla parete</h4><p>Con <strong>Modifica → Trasforma → Distorci</strong> porta i quattro angoli sugli spigoli della parete: soffitto, pavimento e angolo della stanza.</p><p>Quello che esce dalla parete lo nascondi con una maschera. Poi fai lo stesso sull’altra parete.</p></section>
+                <section><span>PASSAGGIO 3</span><h4>Ridai la luce della stanza</h4><p>La carta è piatta: la luce della finestra e l’alone della lampada sono spariti. Duplica la foto, tieni solo le pareti e mettila sopra la carta in fusione <strong>Sovrapponi</strong>.</p><p>Dove la luce è troppo forte o troppo debole, correggi con un’<strong>Esposizione</strong> ritagliata e la sua maschera.</p></section>
+                <section><span>PASSAGGIO 4</span><h4>Rimetti davanti le cose</h4><p>La carta copre tutto, anche le cornici, il mobile e la lampada. Scontornali dalla foto originale e rimettili sopra. In una cornice puoi mettere una foto, anche lei come oggetto avanzato.</p><p>Alla fine una <strong>Curva</strong> e un po’ di grana sopra tutto: la carta è troppo pulita rispetto alla foto.</p></section>
+            </div>
+
+            <h4 class="lesson-section-title">Perché Sovrapponi</h4>
+            <figure class="prima-dopo-box prima-dopo-box--grande">
+                <div class="prima-dopo">
+                    <img src="materiali/carta-da-parati/senza-sovrapponi.jpg" width="1600" height="1086" loading="lazy" decoding="async" alt="La stanza con la carta, senza il livello in Sovrapponi: la carta è uniforme, come stampata sopra la foto.">
+                    <img class="pd-dopo" src="materiali/carta-da-parati/finale.jpg" width="1600" height="1086" loading="lazy" decoding="async" alt="La stessa stanza con il livello in Sovrapponi: a sinistra la carta è più chiara per la finestra, a destra si vede l'alone caldo della lampada.">
+                    <input type="range" min="0" max="100" value="50" aria-label="Sposta la linea per confrontare la carta senza e con Sovrapponi" oninput="this.parentNode.style.setProperty('--pos',this.value+'%')">
+                    <span class="pd-linea" aria-hidden="true"></span>
+                    <span class="pd-et pd-et--prima" aria-hidden="true">SENZA</span>
+                    <span class="pd-et pd-et--dopo" aria-hidden="true">CON</span>
+                </div>
+                <figcaption><span>IL LIVELLO DELLA STANZA, SPENTO E ACCESO</span><strong>Guarda la finestra a sinistra e la lampada</strong></figcaption>
+            </figure>
+            <p class="lesson-section-copy dopo-figura">In <strong>Sovrapponi</strong> il grigio medio non cambia niente. Dove il livello è più chiaro del grigio schiarisce, dove è più scuro scurisce. Le pareti di questa stanza sono quasi tutte grigio medio, quindi sulla carta passano solo le loro luci e ombre: la finestra, la lampada, l’angolo più scuro.</p>
+            <p class="lesson-section-copy"><strong>Funziona perché la stanza è grigia.</strong> Con pareti colorate porteresti sulla carta anche il loro colore. Lì luci e ombre le rifai con le regolazioni normali, Esposizioni e Curve con la maschera, come hai fatto con le sedie.</p>
+            <div class="adjustment-list" role="group" aria-label="Le modalità di fusione più usate">
+                <details class="adjustment-item fusioni" id="fusioni"><summary><strong>Le modalità di fusione, spiegate semplici</strong><span class="adjustment-icon" aria-hidden="true"></span></summary><div class="adjustment-content">
+                    <p>Ogni modalità di fusione è una regola. Photoshop guarda un punto del livello sopra e il punto sotto, nello stesso posto, e decide che cosa vedi. Per capire una modalità basta chiedersi: <strong>che cosa fa il livello sopra alla foto sotto?</strong></p>
+                    <p>Prova qui. Sotto c’è una foto. Sopra c’è un livello con una striscia che va dal nero al bianco e quattro colori pieni. Tocca una modalità e guarda quale pezzo della striscia sparisce.</p>
+                    <p>I colori complicano le cose, perché ogni colore è fatto di tre luci: rosso, verde e blu. Se vuoi vedere solo la regola, metti in bianco e nero il livello sopra, la foto o tutti e due. Senza colori conta solo quanto è chiaro o scuro ogni punto.</p>
+
+                    <div class="fus-banco">
+                        <div class="fus-risultato"><img src="materiali/fusioni/banco-foto.jpg" width="1200" height="800" loading="lazy" alt="Una stradina bianca con porte blu, fiori rosa e cielo azzurro."><img class="fus-sopra" src="materiali/fusioni/banco-sopra.png" width="1200" height="800" loading="lazy" alt="Il livello sopra: una striscia dal nero al bianco e quattro quadrati rosso, giallo, verde e blu."></div>
+                        <div class="fus-scala" aria-hidden="true"><span>NERO</span><span>GRIGIO MEDIO</span><span>BIANCO</span></div>
+                        <div class="fus-tasti" role="group" aria-label="Modalità del livello sopra">
+                            <button type="button" data-modo="normal" aria-pressed="true">Normale</button>
+                            <button type="button" data-modo="multiply" aria-pressed="false">Moltiplica</button>
+                            <button type="button" data-modo="screen" aria-pressed="false">Scolora</button>
+                            <button type="button" data-modo="overlay" aria-pressed="false">Sovrapponi</button>
+                            <button type="button" data-modo="soft-light" aria-pressed="false">Luce soffusa</button>
+                            <button type="button" data-modo="color" aria-pressed="false">Colore</button>
+                            <button type="button" data-modo="darken" aria-pressed="false">Scurisci</button>
+                            <button type="button" data-modo="lighten" aria-pressed="false">Schiarisci</button>
+                        </div>
+                        <div class="fus-bn" role="group" aria-label="Bianco e nero"><span>BIANCO E NERO</span><button type="button" data-bn="sopra" aria-pressed="false">Livello sopra</button><button type="button" data-bn="foto" aria-pressed="false">Foto sotto</button></div>
+                        <div class="fus-frase" aria-live="polite"></div>
+                    </div>
+                    <div class="fus-regole">
+                        <div data-modo="normal"><strong>Normale</strong><p>Il livello sopra copre quello sotto, come un foglio appoggiato sopra una foto.</p></div>
+                        <div data-modo="multiply"><strong>Moltiplica: un vetro colorato</strong><p>Il livello sopra è come un vetro messo davanti alla foto. Dove il vetro è bianco è trasparente, e la foto resta com’è. Dove è grigio passa meno luce, e la foto si scurisce. Dove è nero non passa niente. Un vetro può solo scurire, mai schiarire.</p><p>Con un vetro colorato vale la stessa regola, colore per colore. Un vetro rosso fa passare solo il rosso: per questo la porta blu dietro il quadrato rosso diventa quasi nera, perché nel blu c’è pochissimo rosso.</p><p class="fus-uso">La usi per: ombre, disegni e firme su carta bianca (la carta sparisce).</p></div>
+                        <div data-modo="screen"><strong>Scolora: un proiettore</strong><p>Il livello sopra è come un proiettore puntato sulla foto. Dove il proiettore è nero è spento, e la foto resta com’è. Dove proietta qualcosa, la foto si schiarisce. Un proiettore può solo schiarire, mai scurire.</p><p>Un proiettore colorato aggiunge il suo colore. Un proiettore rosso rende tutto più chiaro e più rosso: la porta blu diventa rosa, il bianco resta bianco.</p><p class="fus-uso">La usi per: luci, fuoco, scintille e fumo su fondo nero (il nero sparisce).</p></div>
+                        <div data-modo="overlay"><strong>Sovrapponi: tutte e due insieme</strong><p>Il grigio medio è lo zero: non fa niente. Le parti più chiare del grigio fanno da proiettore e schiariscono, quelle più scure fanno da vetro e scuriscono.</p><p class="fus-uso">La usi per: dipingere luci e ombre su un livello grigio, mettere una texture, ridare la luce della stanza alla carta da parati.</p></div>
+                        <div data-modo="soft-light"><strong>Luce soffusa: Sovrapponi, ma più piano</strong><p>Stessa regola, effetto più delicato.</p></div>
+                        <div data-modo="color"><strong>Colore: cambi la tinta, non la luce</strong><p>Dal livello sopra prende solo il colore. Chiari e scuri restano quelli della foto sotto.</p><p>Il grigio non ha colore: per questo, sotto la striscia, la foto diventa in bianco e nero.</p><p class="fus-uso">La usi per: ricolorare una maglia o un divano (le pieghe restano).</p></div>
+                        <div data-modo="darken"><strong>Scurisci e Schiarisci: vince uno dei due</strong><p>Non mescolano. In ogni punto Photoshop tiene il più scuro (Scurisci) o il più chiaro (Schiarisci) tra sopra e sotto.</p></div>
+                    </div>
+
+                    <p class="fus-ricorda"><strong>Da ricordare:</strong> in ogni gruppo del menu c’è un colore che non fa niente. Nel gruppo di Scurisci il <strong>bianco</strong>, nel gruppo di Schiarisci il <strong>nero</strong>, nel gruppo di Sovrapponi il <strong>grigio medio</strong>.</p>
+                    <p>Nel menu le modalità sono divise in gruppi da una linea. Le altre voci di ogni gruppo sono versioni più forti, o più particolari, delle prime: le trovi qui solo come nomi.</p>
+                    <ul class="fus-menu">
+                        <li><strong>Gruppo di Scurisci</strong>: Scurisci, Moltiplica, Colore brucia, Brucia lineare, Colore più scuro.</li>
+                        <li><strong>Gruppo di Schiarisci</strong>: Schiarisci, Scolora, Colore scherma, Scherma lineare (Aggiungi), Colore più chiaro.</li>
+                        <li><strong>Gruppo di Sovrapponi</strong>: Sovrapponi, Luce soffusa, Luce intensa, Luce vivida, Luce lineare, Luce puntiforme, Sovrapponi colori.</li>
+                        <li><strong>Gruppo di Differenza</strong>: Differenza, Esclusione, Sottrai, Dividi.</li>
+                        <li><strong>Gruppo di Tonalità</strong>: Tonalità, Saturazione, Colore, Luminosità.</li>
+                    </ul>
+                    <p class="fus-trucco"><strong>Un trucco:</strong> con lo strumento Sposta attivo, <strong>Maiusc + «+»</strong> e <strong>Maiusc + «−»</strong> scorrono le modalità una per una, e vedi subito l’effetto di ognuna.</p>
+                </div></details>
+            </div>
+
+            <h4 class="lesson-section-title">Adesso cambia carta</h4>
+            <p class="lesson-section-copy">Fai doppio clic sulla miniatura di una parete: l’oggetto avanzato si apre in una finestra sua. Metti la carta nuova, salva e chiudi. Nella stanza la carta nuova è già piegata sulla parete, con la luce della finestra sopra. Non hai rifatto niente.</p>
+            <div class="adjustment-list" role="group" aria-label="Nota sulle pareti che condividono la carta">
+                <details class="adjustment-item"><summary><strong>Si può cambiare la carta su tutte e due le pareti insieme?</strong><span class="adjustment-icon" aria-hidden="true"></span></summary><div class="adjustment-content"><p>Sì, se la seconda parete l’hai fatta duplicando la prima con <strong>Ctrl + J</strong>: le due copie condividono lo stesso contenuto. Cambi la carta in una e cambia anche nell’altra. Nei manifesti, più avanti, sarà il contrario: lì ogni manifesto deve avere la sua grafica.</p></div></details>
+            </div>
+            <div class="exercise-result"><p><strong>Adesso prova tu:</strong> metti la carta sulle due pareti con Distorci e gli oggetti avanzati, poi ridai la luce con Sovrapponi. Alla fine cambia carta senza toccare la prospettiva. Se la seconda carta è molto più chiara o più colorata, che cosa devi correggere?</p></div>
+            <div class="lesson-materials"><div><strong>I file della carta da parati</strong><p>Sul Drive dell’Accademia. Per l’esercizio parti da <em>Stanza per carta da parati.png</em> e da <em>carta-geometrica-3x3.jpg</em>. <em>Esercizio quadri.jpg</em> è il risultato finito e <em>Esercizio quadri.tif</em> è il mio file di lavoro, da aprire in Photoshop. È pesante, circa 180 MB.</p></div><a href="https://drive.google.com/drive/folders/1N5f2LikhOv-EDG_m7c05OQpfMb2sbPgc?usp=sharing" target="_blank" rel="noopener noreferrer">Apri i file su Drive ↗</a></div>
+
+            <div class="cap-testa" id="lez5-manifesti"><span>03 / SETTE SUPERFICI</span><h4>I manifesti</h4></div>
                     <h4 class="lesson-section-title">Guarda il cambiamento</h4>
                     <p class="lesson-section-copy">Nel secondo scatto ho sostituito soltanto il manifesto in alto a sinistra con «AO». È una grafica volutamente semplice: qui osserviamo il metodo, la prospettiva e il rapporto con la luce della scena.</p>
                     <div class="poster-comparison" aria-label="Prima e dopo del manifesto AO">

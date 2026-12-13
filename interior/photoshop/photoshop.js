@@ -148,3 +148,22 @@
     tenda.contentDocument.querySelector(`nav [data-p="${b.dataset.passo}"]`)?.click();
   }));
 })();
+
+// Modalità di fusione: il pulsante cambia la fusione del livello sopra e mostra la sua regola
+(() => {
+  const banco = document.querySelector('.fus-banco');
+  if (!banco) return;
+  const regole = document.querySelector('.fus-regole');
+  const scegli = modo => {
+    banco.querySelector('.fus-sopra').style.mixBlendMode = modo;
+    banco.querySelectorAll('[data-modo]').forEach(x => x.setAttribute('aria-pressed', x.dataset.modo === modo));
+    const r = regole.querySelector(`[data-modo="${modo === 'lighten' ? 'darken' : modo}"]`);
+    banco.querySelector('.fus-frase').innerHTML = r ? r.innerHTML : '';
+  };
+  banco.addEventListener('click', e => {
+    const b = e.target.closest('button[data-modo]'); if (b) scegli(b.dataset.modo);
+    const t = e.target.closest('button[data-bn]');
+    if (t) { const on = t.getAttribute('aria-pressed') !== 'true'; t.setAttribute('aria-pressed', on); banco.classList.toggle('bn-' + t.dataset.bn, on); }
+  });
+  scegli('normal');
+})();
