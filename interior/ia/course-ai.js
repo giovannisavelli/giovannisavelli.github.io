@@ -72,7 +72,8 @@ function mostraCalendarioIA(nomeClasse) {
 pulsantiClassiIA.forEach(pulsante => {
   pulsante.addEventListener('click', () => mostraCalendarioIA(pulsante.dataset.class));
 });
-// ?classe=PD3 nell'indirizzo apre subito il calendario di quella classe (link da Product Design).
+// I vecchi link ?classe=PD3 portano alla pagina di Product Design (dal 14/12/2026 ha una pagina sua).
+if (new URLSearchParams(location.search).get('classe') === 'PD3') location.replace('../../product/ia/' + location.hash);
 const classeIndirizzo = new URLSearchParams(location.search).get('classe');
 mostraCalendarioIA(calendariIA[classeIndirizzo] ? classeIndirizzo : '3A');
 // Le schede (indirizzi, tasto Indietro, barra attaccata) sono comuni: assets/schede.js.
