@@ -1,0 +1,15 @@
+/* Esame in evidenza (IA Interior e Product): fascia sopra le schede + bottone fisso quando la fascia esce dallo schermo */
+.esame-fascia{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;box-sizing:border-box;width:min(1320px,calc(100% - 64px));margin:24px auto;padding:22px 28px;border:1.5px solid #77e7b7;border-radius:14px;background:linear-gradient(90deg,rgba(119,231,183,.18),rgba(119,231,183,.05));color:#edf1ed;text-decoration:none;font-family:Geist,Arial,sans-serif;position:relative;z-index:5}
+.esame-fascia:hover,.esame-fascia:focus-visible{background:rgba(119,231,183,.22)}
+.esame-fascia .esame-tag{font:600 12px 'Geist Mono',monospace;letter-spacing:.14em;color:#06120d;background:#77e7b7;border-radius:6px;padding:6px 10px}
+.esame-fascia .esame-testo{flex:1;min-width:220px;color:#aab8b1;line-height:1.5}
+.esame-fascia .esame-testo b{display:block;font-size:24px;color:#edf1ed}
+.esame-fascia .esame-vai{color:#77e7b7;font-size:17px;font-weight:700}
+.esame-fisso{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;background:#77e7b7;color:#06120d;font:700 15px Geist,Arial,sans-serif;text-decoration:none;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.esame-fisso[hidden]{display:none}
+@media(max-width:700px){
+.esame-fascia{width:calc(100% - 32px);padding:18px}
+.esame-fisso{right:12px;bottom:calc(86px + env(safe-area-inset-bottom))}
+}
+/* il bottone non deve coprire il fondo pagina */
+body:has(.esame-fisso) .piede-sito{padding-bottom:88px}
