@@ -157,7 +157,7 @@
   const scegli = modo => {
     banco.querySelector('.fus-sopra').style.mixBlendMode = modo;
     banco.querySelectorAll('[data-modo]').forEach(x => x.setAttribute('aria-pressed', x.dataset.modo === modo));
-    const r = regole.querySelector(`[data-modo="${modo === 'lighten' ? 'darken' : modo}"]`);
+    const r = regole.querySelector(`[data-modo="${modo}"]`);
     banco.querySelector('.fus-frase').innerHTML = r ? r.innerHTML : '';
   };
   banco.addEventListener('click', e => {
