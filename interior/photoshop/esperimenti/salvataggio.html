@@ -201,10 +201,10 @@
     <section class="sec" id="risalva" aria-labelledby="r-t">
       <div class="sec-head">
         <div><p class="label">02 / Ritocca e risalva</p><h2 id="r-t">Ogni salvataggio toglie qualcosa<span>.</span></h2></div>
-        <p>Apri un JPEG, fai un piccolo ritocco, risalvi in JPEG. Il giorno dopo un altro ritocco, e di nuovo JPEG. Ogni volta la compressione butta via un po' di dettaglio, e le perdite si sommano. Con il PSD o il TIFF il salvataggio non perde niente, e i ritocchi fatti con i livelli di regolazione restano modificabili.</p>
+        <p>Apri un JPEG, fai un piccolo ritocco, risalvi in JPEG. Il giorno dopo un altro ritocco, e di nuovo JPEG. Ogni volta la compressione butta via un po' di dettaglio, e le perdite si sommano. Con il TIFF o il PSD il salvataggio non perde niente, e i ritocchi fatti con i livelli di regolazione restano modificabili.</p>
       </div>
       <div class="gen">
-        <figure><canvas id="g-psd" width="200" height="200"></canvas><figcaption><b>PSD · stessi ritocchi</b><span class="good" id="g-psd-d">differenza 0,0</span></figcaption></figure>
+        <figure><canvas id="g-psd" width="200" height="200"></canvas><figcaption><b>TIFF · stessi ritocchi</b><span class="good" id="g-psd-d">differenza 0,0</span></figcaption></figure>
         <figure><canvas id="g-jpg" width="200" height="200"></canvas><figcaption><b>JPEG · ritocca e risalva</b><span id="g-jpg-d">differenza 0,0</span></figcaption></figure>
       </div>
       <div class="actions">
@@ -213,8 +213,8 @@
         <button type="button" class="btn" id="g-0">Ricomincia</button>
         <span class="count" id="g-n">Salvataggi: 0</span>
       </div>
-      <p class="note">Ogni giro è un ritocco piccolo e diverso, come capita davvero: un poco più chiara o un poco più scura, un pixel avanti o indietro, e un JPEG salvato a una qualità intorno a 75. La «differenza» è la distanza media dall'originale ritoccato, su una scala da 0 a 255 per ogni canale (perché 255 lo spiega il <a href="colore.html#campione" style="color:var(--accent)">Laboratorio del colore</a>). Nel PSD gli stessi ritocchi non perdono niente. Ingrandimento ×3 sulla scritta. Si arriva al massimo a 50 salvataggi.</p>
-      <p class="thought"><strong>La regola.</strong> Si lavora sempre nel file con i livelli, PSD o TIFF. Il JPEG si esporta alla fine, come copia, e non si riapre per lavorarci sopra.</p>
+      <p class="note">Ogni giro è un ritocco piccolo e diverso, come capita davvero: un poco più chiara o un poco più scura, un pixel avanti o indietro, e un JPEG salvato a una qualità intorno a 75. La «differenza» è la distanza media dall'originale ritoccato, su una scala da 0 a 255 per ogni canale (perché 255 lo spiega il <a href="colore.html#campione" style="color:var(--accent)">Laboratorio del colore</a>). Nel TIFF gli stessi ritocchi non perdono niente. Ingrandimento ×3 sulla scritta. Si arriva al massimo a 50 salvataggi.</p>
+      <p class="thought"><strong>La regola.</strong> Si lavora sempre nel file con i livelli: in aula il TIFF. Il JPEG si esporta alla fine, come copia, e non si riapre per lavorarci sopra.</p>
     </section>
 
     <!-- 03 -->
@@ -243,9 +243,9 @@
         <table>
           <thead><tr><th scope="col">Formato</th><th scope="col">Livelli</th><th scope="col">Trasparenza</th><th scope="col">Qualità</th><th scope="col">16 bit</th><th scope="col">Quando</th></tr></thead>
           <tbody>
-            <tr><th scope="row">PSD<small>Photoshop</small></th><td class="si">Sì</td><td class="si">Sì</td><td class="si">Senza perdita</td><td class="si">Sì</td><td>Il file di lavoro, sempre.</td></tr>
-            <tr><th scope="row">PSB<small>Photoshop grande</small></th><td class="si">Sì</td><td class="si">Sì</td><td class="si">Senza perdita</td><td class="si">Sì</td><td>Come il PSD, quando il file è troppo grande per il PSD (oltre 2 GB o 30.000 pixel di lato).</td></tr>
-            <tr><th scope="row">TIFF</th><td class="forse">Se lo scegli<span>opzione al salvataggio</span></td><td class="si">Sì</td><td class="si">Senza perdita<span>se non scegli la compressione JPEG</span></td><td class="si">Sì</td><td>Alta qualità da scambiare con altri programmi o con chi stampa.</td></tr>
+            <tr><th scope="row">TIFF</th><td class="forse">Se lo scegli<span>opzione al salvataggio</span></td><td class="si">Sì</td><td class="si">Senza perdita<span>se non scegli la compressione JPEG</span></td><td class="si">Sì</td><td>Il file di lavoro che usiamo in aula, con i livelli e la compressione LZW. Fino a 4 GB.</td></tr>
+            <tr><th scope="row">PSD<small>Photoshop</small></th><td class="si">Sì</td><td class="si">Sì</td><td class="si">Senza perdita</td><td class="si">Sì</td><td>Il file di lavoro, se resta nei programmi Adobe. Fino a 2 GB e 30.000 pixel di lato.</td></tr>
+            <tr><th scope="row">PSB<small>Photoshop grande</small></th><td class="si">Sì</td><td class="si">Sì</td><td class="si">Senza perdita</td><td class="si">Sì</td><td>Come il PSD, quando il file è troppo grande per gli altri formati.</td></tr>
             <tr><th scope="row">PNG</th><td class="no">No</td><td class="si">Sì</td><td class="si">Senza perdita</td><td class="si">Sì</td><td>Sagome scontornate, grafiche, schermate.</td></tr>
             <tr><th scope="row">JPEG</th><td class="no">No</td><td class="no">No</td><td class="no">Con perdita</td><td class="no">No, solo 8 bit</td><td>La copia finale da mostrare o mandare: leggera, ma da non ritoccare.</td></tr>
           </tbody>
