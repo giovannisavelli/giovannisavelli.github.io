@@ -294,6 +294,13 @@
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
   <script type="module" src="sigla-scena.js?v=4"></script>
   <script src="suono.js?v=5"></script>
+  <script>
+  // Arrivati dalla pagina di Product (?corso=product): i link di ritorno portano lì, non a Interior.
+  if (new URLSearchParams(location.search).get('corso') === 'product') {
+    document.querySelectorAll('a[href="../#lezioni"]').forEach(a => a.href = '../../../product/ia/#lezioni');
+    document.querySelectorAll('small').forEach(s => { if (!s.children.length && s.textContent.includes('Interior Design')) s.textContent = s.textContent.replace('Interior Design', 'Product Design'); });
+  }
+  </script>
   <script src="../../../assets/fx/effetti.js"></script>
   <!-- l'elenco degli spezzoni ritagliati sul PC (lo scrive _strumenti/ritaglia.js); se manca, si usa YouTube -->
   <script src="clip/elenco.js"></script>
